@@ -103,8 +103,8 @@ input,select,button{font-family:inherit}
 <button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.sel }}" style="min-height: 64px; border-radius: 12px; border: 2px solid #FFFFFF; background: {{ a.bg }}; color: {{ a.fg }}; font-weight: 800; font-size: 18px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px">{{ a.label }}<span style="font-size: 12px; font-weight: 700; opacity: .85">{{ a.match }}</span></button>
 </sc-for>
 </div>
-<a href="{{ donateHref }}" style="text-align: center; background: linear-gradient(90deg, #00FFE0, #3D7BFF); color: #0B1A45; font-weight: 900; text-decoration: none; padding: 16px; border-radius: 12px; font-size: 17px; letter-spacing: .5px">{{ donateLabel }}</a>
-<span style="font-size: 12px; line-height: 1.5; color: #C3D0F2">Eligible contributions from DC residents are matched 5-to-1 under DC’s Fair Elections Program. Maximum $100 per individual. Processed securely by ActBlue. Not tax deductible.</span>
+<a href="{{ donateHref }}" target="_blank" rel="noopener" style="text-align: center; background: linear-gradient(90deg, #00FFE0, #3D7BFF); color: #0B1A45; font-weight: 900; text-decoration: none; padding: 16px; border-radius: 12px; font-size: 17px; letter-spacing: .5px">{{ donateLabel }}</a>
+<span style="font-size: 12px; line-height: 1.5; color: #C3D0F2">Opens ActBlue’s secure page in a new tab, with your amount selected. This site stays open. Once the campaign is certified, eligible contributions from DC residents are matched 5-to-1 under DC’s Fair Elections Program. Maximum $100 per individual. Not tax deductible.</span>
 </div>
 </div>
 </section>
@@ -170,7 +170,7 @@ input,select,button{font-family:inherit}
 <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 32px; align-items: center; justify-content: space-between">
 <div style="max-width: 420px">
 <h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 900; font-size: 40px; line-height: 1.05; text-transform: uppercase">Power a people-funded campaign.</h2>
-<p style="margin: 10px 0 0; color: #E3EBFF; font-size: 16px">Under DC’s Fair Elections Program, eligible contributions from DC residents qualify for a <strong style="color: #FFFFFF">5-to-1 match</strong>.</p>
+<p style="margin: 10px 0 0; color: #E3EBFF; font-size: 16px">Once the campaign is certified under DC’s Fair Elections Program, eligible contributions from DC residents qualify for a <strong style="color: #FFFFFF">5-to-1 match</strong>.</p>
 <ul style="margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 16px; color: #FFFFFF">
 <li><strong>$25</strong> → <strong style="color: #00FFE0">$150</strong> with matching funds</li>
 <li><strong>$50</strong> → <strong style="color: #00FFE0">$300</strong> with matching funds</li>
@@ -184,8 +184,8 @@ input,select,button{font-family:inherit}
 <button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.sel }}" style="min-height: 68px; border-radius: 12px; border: 2px solid #FFFFFF; background: {{ a.bg }}; color: {{ a.fg }}; font-weight: 800; font-size: 18px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px">{{ a.label }}<span style="font-size: 12px; font-weight: 700; opacity: .85">{{ a.match }}</span></button>
 </sc-for>
 </div>
-<a href="{{ donateHref }}" style="text-align: center; background: #0B1A45; color: #FFFFFF; font-weight: 800; text-decoration: none; padding: 16px; border-radius: 12px; font-size: 17px; letter-spacing: .5px">{{ donateLabel }}</a>
-<span style="font-size: 12px; color: #E3EBFF">Contributions are processed securely by ActBlue. Maximum $100 per individual. Matching funds apply to eligible contributions from DC residents. Contributions are not tax deductible.</span>
+<a href="{{ donateHref2 }}" target="_blank" rel="noopener" style="text-align: center; background: #0B1A45; color: #FFFFFF; font-weight: 800; text-decoration: none; padding: 16px; border-radius: 12px; font-size: 17px; letter-spacing: .5px">{{ donateLabel }}</a>
+<span style="font-size: 12px; color: #E3EBFF">Opens ActBlue’s secure page in a new tab, with your amount selected; this site stays open. Maximum $100 per individual. Matching funds apply to eligible contributions from DC residents. Contributions are not tax deductible.</span>
 </div>
 </div>
 </section>
@@ -380,7 +380,8 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState({ menu: !s.menu }), closeMenu: () => this.setState({ menu: false }),
       menuLinks: [{ label: 'Why I’m Running', href: '#why' }, { label: 'Statement', href: 'statement.html' }, { label: 'Watch: Meet Jamal', href: '#meet' }, { label: 'Volunteer', href: '#volunteer' }, { label: 'Get Involved', href: 'get-involved.html' }, { label: 'Voter Information', href: 'voter-information.html' }],
       donateLabel: s.amount === 'other' ? 'DONATE ANOTHER AMOUNT' : 'DONATE $' + s.amount,
-      donateHref: 'https://secure.actblue.com/donate/[your-actblue-page]' + (s.amount === 'other' ? '' : '?amount=' + s.amount),
+      donateHref: 'https://secure.actblue.com/donate/jamalholtz?amount=' + s.amount + '&refcode=website_hero',
+      donateHref2: 'https://secure.actblue.com/donate/jamalholtz?amount=' + s.amount + '&refcode=website_donate_band',
       joined: s.joined, notJoined: !s.joined, join: () => this.setState({ joined: true }),
       joined2: s.joined2, notJoined2: !s.joined2, join2: () => this.setState({ joined2: true })
     };

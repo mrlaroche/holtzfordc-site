@@ -28,6 +28,11 @@
  ],
  "redirects": [
   {
+   "source": "/donate",
+   "destination": "https://secure.actblue.com/donate/jamalholtz?refcode=jamalholtzfordc_donate",
+   "permanent": false
+  },
+  {
    "source": "/(.*)",
    "has": [
     {
