@@ -70,26 +70,18 @@ input,select,button{font-family:inherit}
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #FFFFFF; max-width: 580px">I’m Jamal Holtz, a fourth-generation native Washingtonian, lifelong public servant, and the first Gen Z Councilmember and youngest person to ever serve on the DC Council.</p>
 <p style="margin: -8px 0 0; font-size: 17px; line-height: 1.6; color: #DCE6FF; max-width: 580px">My lived experiences and my work across government, business, and our communities have shaped my vision for a DC where everyone can afford to live, work, play, and prosper.</p>
 </div>
-<div data-region="join">
-<sc-if value="{{ notJoined }}" hint-placeholder-val="{{ true }}">
-<form aria-label="Join the campaign" style="max-width: 620px; background: rgba(11,26,69,.55); border: 1px solid rgba(255,255,255,.22); border-radius: 20px; padding: 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; backdrop-filter: blur(6px)">
-<strong style="grid-column: 1 / -1; font-family: Poppins, sans-serif; font-size: 20px; font-weight: 800">Join the movement</strong>
-<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600">First name<input type="text" autocomplete="given-name" style="min-height: 46px; border: 0; border-radius: 10px; padding: 0 14px; font-size: 16px"></label>
-<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600">Last name<input type="text" autocomplete="family-name" style="min-height: 46px; border: 0; border-radius: 10px; padding: 0 14px; font-size: 16px"></label>
-<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600">Email<input type="email" autocomplete="email" style="min-height: 46px; border: 0; border-radius: 10px; padding: 0 14px; font-size: 16px"></label>
-<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600">Mobile<input type="tel" autocomplete="tel" style="min-height: 46px; border: 0; border-radius: 10px; padding: 0 14px; font-size: 16px"></label>
-<label style="display: flex; flex-direction: column; gap: 5px; font-size: 13px; font-weight: 600">ZIP code<input type="text" inputmode="numeric" autocomplete="postal-code" style="min-height: 46px; border: 0; border-radius: 10px; padding: 0 14px; font-size: 16px"></label>
-<button type="button" onClick="{{ join }}" style="align-self: end; min-height: 46px; border: 0; border-radius: 10px; background: linear-gradient(90deg, #00FFE0, #3D7BFF); color: #0B1A45; font-weight: 800; font-size: 16px; letter-spacing: .5px; cursor: pointer">I'M IN</button>
-<p style="grid-column: 1 / -1; margin: 0; font-size: 12px; line-height: 1.5; color: #C3D0F2">By providing your mobile number you agree to receive recurring campaign texts from Jamal Holtz For DC. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.</p>
-</form>
-</sc-if>
-<sc-if value="{{ joined }}" hint-placeholder-val="{{ false }}">
-<div style="max-width: 620px; background: linear-gradient(120deg, rgba(0,255,224,.22), rgba(61,123,255,.30)); border: 1px solid rgba(0,255,224,.6); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; gap: 12px">
-<strong style="font-family: Poppins, sans-serif; font-size: 26px; font-weight: 900">Welcome to the team.</strong>
-<span style="color: #DCE6FF; font-size: 16px">Campaigns run on small dollars. Can you chip in today?</span>
-<a href="#donate" style="align-self: flex-start; background: #FFFFFF; color: #0B1A45; font-weight: 800; text-decoration: none; padding: 13px 22px; border-radius: 10px">Chip in $25 →</a>
+<div data-region="amt2" class="hero-donate" style="max-width: 620px; background: rgba(11,26,69,.62); border: 1px solid rgba(0,255,224,.45); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; backdrop-filter: blur(6px)">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px">
+<strong style="font-family: Poppins, sans-serif; font-size: 22px; font-weight: 900; text-transform: uppercase">Chip in. Get matched <span style="white-space: nowrap">5-to-1.</span></strong>
+<span style="font-size: 13px; font-weight: 700; color: #00FFE0">DC Fair Elections Program</span>
 </div>
-</sc-if>
+<div class="amts" role="group" aria-label="Donation amount" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ amounts }}" as="a" hint-placeholder-count="4">
+<button type="button" onClick="{{ a.pick }}" aria-pressed="{{ a.sel }}" style="min-height: 64px; border-radius: 12px; border: 2px solid #FFFFFF; background: {{ a.bg }}; color: {{ a.fg }}; font-weight: 800; font-size: 18px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px">{{ a.label }}<span style="font-size: 12px; font-weight: 700; opacity: .85">{{ a.match }}</span></button>
+</sc-for>
+</div>
+<a href="{{ donateHref }}" style="text-align: center; background: linear-gradient(90deg, #00FFE0, #3D7BFF); color: #0B1A45; font-weight: 900; text-decoration: none; padding: 16px; border-radius: 12px; font-size: 17px; letter-spacing: .5px">{{ donateLabel }}</a>
+<span style="font-size: 12px; line-height: 1.5; color: #C3D0F2">Eligible contributions from DC residents are matched 5-to-1 under DC’s Fair Elections Program. Maximum $100 per individual. Processed securely by ActBlue. Not tax deductible.</span>
 </div>
 </div>
 </section>
