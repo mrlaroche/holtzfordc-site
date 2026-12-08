@@ -125,7 +125,7 @@ a{color:#2347C5}a:hover{color:#0B1A45}
 
 
 const Page = (function(){
-  const regionKeys = { amt1:['amount'], amt2:['amount'], join:['joined'], join2:['joined2'], galtabs:['gal'], gallery:['gal','galMore'], galmore:['gal','galMore'], stmore:['stOpen'], mobmenu:['menu'], pri:['openPri'], faq:['faq'], pledge:['pledged'], fvol:['vol'], fhost:['host'], fsign:['sign'] };
+  const regionKeys = { amt1:['amount'], amt2:['amount'], join:['joined'], join2:['joined2'], galtabs:['gal'], gallery:['gal','galMore'], galmore:['gal','galMore'], stmore:['stOpen'], mobmenu:['menu'], pri:['openPri'], faq:['faq'], pledge:['pledged'], fvol:['volSent'], fhost:['hostSent'], fsign:['signSent'], fupd:['updSent'] };
   const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   const WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
   let comp, ctx, regions = {};

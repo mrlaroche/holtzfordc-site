@@ -49,7 +49,10 @@ input,select,button{font-family:inherit}
 @media (max-width:900px){.st-grid{grid-template-columns:1fr !important;gap:36px !important}.st-side{position:static !important}}@media (max-width:600px){#statement{padding:64px 0 !important}#statement article{padding-left:20px !important}#statement h2{font-size:40px !important}}
 .st-btn{display:none !important}@media (max-width:900px){.st-btn{display:inline-flex !important;align-items:center}.st-more{display:none !important}.st-more.st-open{display:flex !important}}
 @media (max-width:600px){.st-photo{aspect-ratio:4/5 !important}.st-photo img{object-position:50% 12% !important}.st-quote{font-size:16px !important;padding:48px 18px 16px !important}}
-@media (max-width:600px){#volunteer ul{grid-template-columns:1fr !important}#volunteer h2{font-size:40px !important}}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}input,select,textarea{font-family:inherit;font-size:16px}form input[type=text],form input[type=email],form input[type=tel],form select,form textarea{min-height:48px;border:2px solid #C9D4EE;border-radius:12px;padding:10px 14px;box-sizing:border-box;width:100%;background:#FFFFFF;color:#0B1A45}@keyframes formIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}.reveal{animation:formIn .3s ease}@media (max-width:600px){.fgrid,.chk{grid-template-columns:1fr}}
+form input[type=checkbox]{min-height:0}
+.upd input{color:#0B1A45}
+@media (max-width:600px){#volunteer ul{grid-template-columns:1fr !important}#involved h2{font-size:38px !important}#volunteer h2{font-size:40px !important}}
 @media (min-width:901px) and (max-width:1200px){.hero-img{object-position:52% 30% !important}}
 </style>
 <style>html{scroll-behavior:smooth}button{font-family:inherit}</style>
@@ -111,7 +114,7 @@ input,select,button{font-family:inherit}
 
 <!-- VOLUNTEER -->
 <section id="volunteer" style="padding: 96px 0; background: #FFFFFF">
-<div class="wrap two" style="align-items: center">
+<div class="wrap two" style="align-items: start">
 <div style="display: flex; flex-direction: column; gap: 18px">
 <span style="font-weight: 800; letter-spacing: 2px; font-size: 13px; color: #2347C5">VOLUNTEER</span>
 <h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 900; font-size: 52px; line-height: 1.02; text-transform: uppercase; color: #0B1A45">This campaign<br>is you.</h2>
@@ -119,15 +122,58 @@ input,select,button{font-family:inherit}
 <ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; font-size: 16px; color: #1E2A52; font-weight: 600">
 <li>✓ Knock doors in your ward</li><li>✓ Phone and text bank</li><li>✓ Host a meet &amp; greet</li><li>✓ Put up a yard sign</li><li>✓ Help at community events</li><li>✓ Greet voters on Election Day</li>
 </ul>
-<div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 6px">
-<a href="https://forms.gle/CeJ1hM4pwFCFarBN8" target="_blank" rel="noopener" style="background: linear-gradient(90deg, #00FFE0, #3D7BFF); color: #0B1A45; font-weight: 900; text-decoration: none; padding: 17px 28px; border-radius: 14px; font-size: 17px; letter-spacing: .3px">SIGN UP TO VOLUNTEER →</a>
-<a href="get-involved.html" style="font-weight: 700; padding: 15px 4px">More ways to get involved →</a>
+<div style="position: relative; height: 220px; border-radius: 18px; overflow: hidden; margin-top: 6px"><img src="assets/IMG_2889.jpg" alt="Jamal Holtz taking a selfie with residents at the African American Civil War Memorial" style="width: 100%; height: 100%; object-fit: cover; object-position: 45% 35%; display: block"></div>
+<span style="font-size: 14px; color: #5A6890">Want to host a meet &amp; greet or get a yard sign? <a href="#involved" style="font-weight: 700">See all the ways to help ↓</a> Questions? Email <a href="mailto:contact@jamalholtzfordc.com" style="font-weight: 700">contact@jamalholtzfordc.com</a></span>
 </div>
-<span style="font-size: 13px; color: #5A6890">Opens our volunteer sign-up form in a new tab. Questions? Email <a href="mailto:contact@jamalholtzfordc.com" style="color: #2347C5; font-weight: 700">contact@jamalholtzfordc.com</a></span>
+<div data-region="fvol">
+<sc-if value="{{ notVolSent }}" hint-placeholder-val="{{ true }}">
+<form id="f-vol" aria-label="Volunteer sign-up" style="position: relative; background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 16px 40px rgba(22,43,103,.10)">
+<input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
+<div class="fgrid"><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">First name *<input type="text" name="First name" required autocomplete="given-name"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Last name *<input type="text" name="Last name" required autocomplete="family-name"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Email *<input type="email" name="Email" required autocomplete="email"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Mobile<input type="tel" name="Mobile" autocomplete="tel"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">ZIP code *<input type="text" name="ZIP code" required inputmode="numeric" autocomplete="postal-code"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Ward<select name="Ward"><option value="">Select your ward</option><option>Ward 1</option><option>Ward 2</option><option>Ward 3</option><option>Ward 4</option><option>Ward 5</option><option>Ward 6</option><option>Ward 7</option><option>Ward 8</option><option>Not sure</option></select></label></div>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px"><legend style="font-weight: 700; font-size: 15px; margin-bottom: 8px; color: #0B1A45">How would you like to help?</legend><div class="chk"><sc-for list="{{ volInterests }}" as="c" hint-placeholder-count="6"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; background: #FFFFFF; border: 2px solid #C9D4EE; border-radius: 12px; font-size: 15px; cursor: pointer; color: #0B1A45"><input type="checkbox" name="How they'd like to help" value="{{ c }}" style="width: 20px; height: 20px; accent-color: #2347C5; flex-shrink: 0">{{ c }}</label></sc-for></div></fieldset>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px"><legend style="font-weight: 700; font-size: 15px; margin-bottom: 8px; color: #0B1A45">When are you usually free?</legend><div class="chk"><sc-for list="{{ volTimes }}" as="c" hint-placeholder-count="4"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; background: #FFFFFF; border: 2px solid #C9D4EE; border-radius: 12px; font-size: 15px; cursor: pointer; color: #0B1A45"><input type="checkbox" name="Availability" value="{{ c }}" style="width: 20px; height: 20px; accent-color: #2347C5; flex-shrink: 0">{{ c }}</label></sc-for></div></fieldset>
+<div class="fgrid"><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Languages you speak besides English<input type="text" name="Languages" placeholder="e.g. Spanish, Amharic"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Anything else we should know?<input type="text" name="Notes"></label></div>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5A6A92">By submitting, you agree to receive campaign emails and, if you share a mobile number, recurring automated texts from Jamal Holtz For DC. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+<p class="ferr" role="alert" hidden style="margin: 0; font-size: 14px; color: #B42318; font-weight: 600">Sorry, that didn’t go through. Please try again, or email <a href="mailto:info@jamalholtzfordc.com">info@jamalholtzfordc.com</a>.</p>
+<button type="button" onClick="{{ sendVol }}" style="min-height: 54px; border: 0; border-radius: 12px; background: linear-gradient(90deg, #162B67, #2347C5); color: #FFFFFF; font-weight: 800; font-size: 16px; letter-spacing: .5px; cursor: pointer">{{ volBtn }}</button>
+</form>
+</sc-if>
+<sc-if value="{{ volSent }}" hint-placeholder-val="{{ false }}">
+<div class="reveal" role="status" style="background: linear-gradient(135deg, #0B1A45, #2347C5); color: #FFFFFF; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#00FFE0" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7 12.5l3 3 7-7"></path></svg><strong style="font-family: Poppins, sans-serif; font-size: 26px; font-weight: 900">Thank you!</strong><span style="color: #DCE6FF; font-size: 16px; line-height: 1.6">A member of our field team will reach out within a few days with upcoming trainings and shifts near you. In the meantime, follow @JamalHoltzDC for the latest.</span></div>
+</sc-if>
 </div>
-<div style="position: relative; padding: 14px">
-<div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 28px; background: linear-gradient(135deg, #3D7BFF 0%, #00FFE0 100%)"></div>
-<img src="assets/IMG_2889.jpg" alt="Jamal Holtz taking a selfie with residents at the African American Civil War Memorial" style="position: relative; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 45% 35%; border-radius: 20px; display: block">
+</div>
+</section>
+
+<!-- GET INVOLVED -->
+<section id="involved" style="padding: 88px 0; background: #F4F7FF">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: end">
+<div><span style="font-weight: 800; letter-spacing: 2px; font-size: 13px; color: #2347C5">GET INVOLVED</span>
+<h2 style="margin: 10px 0 0; font-family: Poppins, sans-serif; font-weight: 900; font-size: 48px; line-height: 1.02; text-transform: uppercase; color: #0B1A45">Pick a way in.</h2></div>
+<p style="margin: 0; max-width: 460px; font-size: 18px; line-height: 1.6; color: #33406A">Knock doors in your ward, host neighbors for coffee, or put a sign in the window.</p>
+</div>
+<div class="g4">
+<sc-for list="{{ actions }}" as="x" hint-placeholder-count="4">
+<a href="{{ x.href }}" style="text-decoration: none; color: #FFFFFF; border-radius: 20px; padding: 26px; min-height: 200px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; background: {{ x.bg }}">
+<strong style="font-family: Poppins, sans-serif; font-size: 22px; font-weight: 900; text-transform: uppercase; line-height: 1.1">{{ x.title }}</strong>
+<span style="font-size: 15px; color: #E3EBFF">{{ x.body }}</span>
+<span style="font-weight: 800; color: #00FFE0">{{ x.cta }} →</span>
+</a>
+</sc-for>
+</div>
+<div data-region="fupd" style="background: linear-gradient(115deg, #0B1A45, #162B67); color: #FFFFFF; border-radius: 22px; padding: 28px 32px">
+<sc-if value="{{ notUpdSent }}" hint-placeholder-val="{{ true }}">
+<form id="f-upd" aria-label="Get campaign updates" class="upd" style="position: relative; display: flex; flex-wrap: wrap; gap: 14px; align-items: end">
+<input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 4px"><strong style="font-family: Poppins, sans-serif; font-size: 24px; font-weight: 900; text-transform: uppercase">Get campaign updates</strong><span style="font-size: 14px; color: #B8C4E6">News, events and volunteer shifts near you. Unsubscribe anytime.</span></div>
+<label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px; color: #DCE6FF">Email *<input type="email" name="Email" required autocomplete="email"></label>
+<label style="flex: 0 1 140px; display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px; color: #DCE6FF">ZIP code<input type="text" name="ZIP code" inputmode="numeric" autocomplete="postal-code"></label>
+<button type="button" onClick="{{ sendUpd }}" style="min-height: 48px; padding: 0 26px; border: 0; border-radius: 12px; background: linear-gradient(90deg, #00FFE0, #3D7BFF); color: #0B1A45; font-weight: 900; font-size: 16px; cursor: pointer">{{ updBtn }}</button>
+<p class="ferr" role="alert" hidden style="flex-basis: 100%; margin: 0; font-size: 14px; color: #FFD2CC; font-weight: 600">Sorry, that didn’t go through. Please try again.</p>
+</form>
+</sc-if>
+<sc-if value="{{ updSent }}" hint-placeholder-val="{{ false }}"><p class="reveal" role="status" style="margin: 0; font-size: 18px; font-weight: 700">Thank you! You’re on the list. <span style="color: #00FFE0">See you out there.</span></p></sc-if>
 </div>
 </div>
 </section>
@@ -228,7 +274,7 @@ input,select,button{font-family:inherit}
 
 
 const Page = (function(){
-  const regionKeys = { amt1:['amount'], amt2:['amount'], join:['joined'], join2:['joined2'], galtabs:['gal'], gallery:['gal','galMore'], galmore:['gal','galMore'], stmore:['stOpen'], mobmenu:['menu'], pri:['openPri'], faq:['faq'], pledge:['pledged'], fvol:['vol'], fhost:['host'], fsign:['sign'] };
+  const regionKeys = { amt1:['amount'], amt2:['amount'], join:['joined'], join2:['joined2'], galtabs:['gal'], gallery:['gal','galMore'], galmore:['gal','galMore'], stmore:['stOpen'], mobmenu:['menu'], pri:['openPri'], faq:['faq'], pledge:['pledged'], fvol:['volSent'], fhost:['hostSent'], fsign:['signSent'], fupd:['updSent'] };
   const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   const WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
   let comp, ctx, regions = {};
@@ -303,7 +349,31 @@ const Page = (function(){
 class Component extends DCLogic {
   constructor(props) {
     super(props);
-    this.state = { amount: 25, joined: false, joined2: false, gal: 'all', galMore: false, menu: false, openPri: '01', stOpen: false };
+    this.state = { amount: 25, joined: false, joined2: false, gal: 'all', galMore: false, menu: false, openPri: '01', stOpen: false, volSent: false, volBusy: false, volErr: false, updSent: false, updBusy: false, updErr: false };
+  }
+
+  sendForm(e, formName, key) {
+    const COLLECTOR = 'https://script.google.com/macros/s/AKfycbzbZ1FqZGXqWRiqdyugP6PA6TOlnmIIPwC2esBDldqEuypO_6VoJTuAW5GU9YiTju03Wg/exec';
+    const el = e && (e.currentTarget || e.target);
+    const f = document.getElementById('f-' + key) || (el && el.closest ? el.closest('form') : null);
+    if (!f || this.state[key + 'Busy']) return;
+    if (f.reportValidity && !f.reportValidity()) return;
+    const fd = new FormData(f);
+    if (fd.get('_hp')) { this.setState({ [key + 'Sent']: true }); return; }
+    fd.delete('_hp');
+    fd.append('_form', formName);
+    fd.append('_page', location.origin + location.pathname);
+    const live = /(^|\.)jamalholtzfordc\.com$/.test(location.hostname) || /[?&]formtest=1/.test(location.search);
+    if (!live || COLLECTOR.indexOf('https://') !== 0) { this.setState({ [key + 'Sent']: true }); return; }
+    const btn = f.querySelector('button[type=button]');
+    const label = btn ? btn.textContent : '';
+    const errEl = f.querySelector('.ferr');
+    if (errEl) errEl.hidden = true;
+    this.state[key + 'Busy'] = true;
+    if (btn) { btn.textContent = 'SENDING…'; btn.disabled = true; }
+    fetch(COLLECTOR, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(fd) })
+      .then(() => { this.state[key + 'Busy'] = false; this.setState({ [key + 'Sent']: true }); })
+      .catch(() => { this.state[key + 'Busy'] = false; if (btn) { btn.textContent = label; btn.disabled = false; } if (errEl) errEl.hidden = false; });
   }
   renderVals() {
     const s = this.state;
@@ -370,9 +440,9 @@ class Component extends DCLogic {
     const galHasMore = !s.galMore && filtered.length > 12;
     const galCountLabel = 'See all ' + filtered.length + ' photos';
     const actions = [
-      { title: 'Volunteer', body: 'Knock doors, make calls and text voters in your ward.', cta: 'Sign up', href: 'get-involved.html', bg: 'linear-gradient(150deg, #162B67, #2347C5)' },
-      { title: 'Host a meet & greet', body: 'Bring your neighbors together to meet Jamal.', cta: 'Host', href: 'get-involved.html', bg: 'linear-gradient(150deg, #0B1A45, #1E5FD8)' },
-      { title: 'Get a yard sign', body: 'Show your block you’re with Jamal.', cta: 'Request one', href: 'get-involved.html', bg: 'linear-gradient(150deg, #2347C5, #1C9BD6)' },
+      { title: 'Volunteer', body: 'Knock doors, make calls and text voters in your ward.', cta: 'Sign up', href: '#volunteer', bg: 'linear-gradient(150deg, #162B67, #2347C5)' },
+      { title: 'Host a meet & greet', body: 'Bring your neighbors together to meet Jamal.', cta: 'Host', href: 'get-involved.html#host', bg: 'linear-gradient(150deg, #0B1A45, #1E5FD8)' },
+      { title: 'Get a yard sign', body: 'Show your block you’re with Jamal.', cta: 'Request one', href: 'get-involved.html#signs', bg: 'linear-gradient(150deg, #2347C5, #1C9BD6)' },
       { title: 'Make a plan to vote', body: 'Special election Tuesday, April 6, 2027. Check your registration and polling place.', cta: 'Voter information', href: 'voter-information.html', bg: 'linear-gradient(150deg, #1A4FCF, #0E8FB8)' }
     ];
     return {
@@ -384,7 +454,11 @@ class Component extends DCLogic {
       donateHref: 'https://secure.actblue.com/donate/jamalholtz?amount=' + s.amount + '&refcode=website_hero',
       donateHref2: 'https://secure.actblue.com/donate/jamalholtz?amount=' + s.amount + '&refcode=website_donate_band',
       joined: s.joined, notJoined: !s.joined, join: () => this.setState({ joined: true }),
-      joined2: s.joined2, notJoined2: !s.joined2, join2: () => this.setState({ joined2: true })
+      joined2: s.joined2, notJoined2: !s.joined2, join2: () => this.setState({ joined2: true }),
+      volInterests: ['Knock doors', 'Phone banking', 'Text banking', 'Block captain', 'Events & tabling', 'Rides to the polls', 'Translation', 'Social media & content', 'Data & office help', 'Election Day poll greeter'],
+      volTimes: ['Weekday daytime', 'Weekday evenings', 'Saturdays', 'Sundays'],
+      volSent: !!s.volSent, notVolSent: !s.volSent, volErr: !!s.volErr, volBtn: s.volBusy ? 'SENDING…' : 'SIGN ME UP', sendVol: (e) => this.sendForm(e, 'Volunteer', 'vol'),
+      updSent: !!s.updSent, notUpdSent: !s.updSent, updErr: !!s.updErr, updBtn: s.updBusy ? 'SENDING…' : 'SIGN UP', sendUpd: (e) => this.sendForm(e, 'Email Updates', 'upd')
     };
   }
 }
