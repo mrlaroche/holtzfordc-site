@@ -145,41 +145,8 @@ form input[type=checkbox]{min-height:0}
 </div>
 </section>
 
-<!-- VOLUNTEER -->
-<section id="volunteer" style="padding: 96px 0; background: #F4F7FF">
-<div class="wrap two" style="align-items: start">
-<div style="display: flex; flex-direction: column; gap: 18px">
-<span style="font-weight: 800; letter-spacing: 2px; font-size: 13px; color: #2347C5">VOLUNTEER</span>
-<h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 900; font-size: 52px; line-height: 1.02; text-transform: uppercase; color: #0B1A45">This campaign<br>is you.</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #33406A">Special elections are won one conversation at a time. Whether you have one hour or every Saturday between now and April 6, there is a place for you on this team, in every ward.</p>
-<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; font-size: 16px; color: #1E2A52; font-weight: 600">
-<li>✓ Knock doors in your ward</li><li>✓ Phone and text bank</li><li>✓ Host a meet &amp; greet</li><li>✓ Put up a yard sign</li><li>✓ Help at community events</li><li>✓ Greet voters on Election Day</li>
-</ul>
-<div style="position: relative; height: 220px; border-radius: 18px; overflow: hidden; margin-top: 6px"><img src="assets/IMG_2889.jpg" alt="Jamal Holtz taking a selfie with residents at the African American Civil War Memorial" style="width: 100%; height: 100%; object-fit: cover; object-position: 45% 35%; display: block"></div>
-<span style="font-size: 14px; color: #5A6890">Want to host a meet &amp; greet or get a yard sign? <a href="#involved" style="font-weight: 700">See all the ways to help ↓</a> Questions? Email <a href="mailto:contact@jamalholtzfordc.com" style="font-weight: 700">contact@jamalholtzfordc.com</a></span>
-</div>
-<div data-region="fvol">
-<sc-if value="{{ notVolSent }}" hint-placeholder-val="{{ true }}">
-<form id="f-vol" aria-label="Volunteer sign-up" style="position: relative; background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 16px 40px rgba(22,43,103,.10)">
-<input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
-<div class="fgrid"><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">First name *<input type="text" name="First name" required autocomplete="given-name"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Last name *<input type="text" name="Last name" required autocomplete="family-name"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Email *<input type="email" name="Email" required autocomplete="email"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Mobile<input type="tel" name="Mobile" autocomplete="tel"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">ZIP code *<input type="text" name="ZIP code" required inputmode="numeric" autocomplete="postal-code"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Ward<select name="Ward"><option value="">Select your ward</option><option>Ward 1</option><option>Ward 2</option><option>Ward 3</option><option>Ward 4</option><option>Ward 5</option><option>Ward 6</option><option>Ward 7</option><option>Ward 8</option><option>Not sure</option></select></label></div>
-<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px"><legend style="font-weight: 700; font-size: 15px; margin-bottom: 8px; color: #0B1A45">How would you like to help?</legend><div class="chk"><sc-for list="{{ volInterests }}" as="c" hint-placeholder-count="6"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; background: #FFFFFF; border: 2px solid #C9D4EE; border-radius: 12px; font-size: 15px; cursor: pointer; color: #0B1A45"><input type="checkbox" name="How they'd like to help" value="{{ c }}" style="width: 20px; height: 20px; accent-color: #2347C5; flex-shrink: 0">{{ c }}</label></sc-for></div></fieldset>
-<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px"><legend style="font-weight: 700; font-size: 15px; margin-bottom: 8px; color: #0B1A45">When are you usually free?</legend><div class="chk"><sc-for list="{{ volTimes }}" as="c" hint-placeholder-count="4"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; background: #FFFFFF; border: 2px solid #C9D4EE; border-radius: 12px; font-size: 15px; cursor: pointer; color: #0B1A45"><input type="checkbox" name="Availability" value="{{ c }}" style="width: 20px; height: 20px; accent-color: #2347C5; flex-shrink: 0">{{ c }}</label></sc-for></div></fieldset>
-<div class="fgrid"><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Languages you speak besides English<input type="text" name="Languages" placeholder="e.g. Spanish, Amharic"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Anything else we should know?<input type="text" name="Notes"></label></div>
-<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5A6A92">By submitting, you agree to receive campaign emails and, if you share a mobile number, recurring automated texts from Jamal Holtz For DC. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
-<p class="ferr" role="alert" hidden style="margin: 0; font-size: 14px; color: #B42318; font-weight: 600">Sorry, that didn’t go through. Please try again, or email <a href="mailto:info@jamalholtzfordc.com">info@jamalholtzfordc.com</a>.</p>
-<button type="button" onClick="{{ sendVol }}" style="min-height: 54px; border: 0; border-radius: 12px; background: linear-gradient(90deg, #162B67, #2347C5); color: #FFFFFF; font-weight: 800; font-size: 16px; letter-spacing: .5px; cursor: pointer">{{ volBtn }}</button>
-</form>
-</sc-if>
-<sc-if value="{{ volSent }}" hint-placeholder-val="{{ false }}">
-<div class="reveal" role="status" style="background: linear-gradient(135deg, #0B1A45, #2347C5); color: #FFFFFF; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#00FFE0" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7 12.5l3 3 7-7"></path></svg><strong style="font-family: Poppins, sans-serif; font-size: 26px; font-weight: 900">Thank you!</strong><span style="color: #DCE6FF; font-size: 16px; line-height: 1.6">A member of our field team will reach out within a few days with upcoming trainings and shifts near you. In the meantime, follow @JamalHoltzDC for the latest.</span></div>
-</sc-if>
-</div>
-</div>
-</section>
-
 <!-- GET INVOLVED -->
-<section id="involved" style="padding: 88px 0; background: #FFFFFF">
+<section id="involved" style="padding: 88px 0; background: #F4F7FF">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: end">
 <div><span style="font-weight: 800; letter-spacing: 2px; font-size: 13px; color: #2347C5">GET INVOLVED</span>
@@ -207,6 +174,39 @@ form input[type=checkbox]{min-height:0}
 </form>
 </sc-if>
 <sc-if value="{{ updSent }}" hint-placeholder-val="{{ false }}"><p class="reveal" role="status" style="margin: 0; font-size: 18px; font-weight: 700">Thank you! You’re on the list. <span style="color: #00FFE0">See you out there.</span></p></sc-if>
+</div>
+</div>
+</section>
+
+<!-- VOLUNTEER -->
+<section id="volunteer" style="padding: 96px 0; background: #FFFFFF">
+<div class="wrap two" style="align-items: start">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-weight: 800; letter-spacing: 2px; font-size: 13px; color: #2347C5">VOLUNTEER</span>
+<h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 900; font-size: 52px; line-height: 1.02; text-transform: uppercase; color: #0B1A45">This campaign<br>is you.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.7; color: #33406A">Special elections are won one conversation at a time. Whether you have one hour or every Saturday between now and April 6, there is a place for you on this team, in every ward.</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; font-size: 16px; color: #1E2A52; font-weight: 600">
+<li>✓ Knock doors in your ward</li><li>✓ Phone and text bank</li><li>✓ Host a meet &amp; greet</li><li>✓ Put up a yard sign</li><li>✓ Help at community events</li><li>✓ Greet voters on Election Day</li>
+</ul>
+<div style="position: relative; height: 220px; border-radius: 18px; overflow: hidden; margin-top: 6px"><img src="assets/IMG_2889.jpg" alt="Jamal Holtz taking a selfie with residents at the African American Civil War Memorial" style="width: 100%; height: 100%; object-fit: cover; object-position: 45% 35%; display: block"></div>
+<span style="font-size: 14px; color: #5A6890">Want to host a meet &amp; greet or get a yard sign? <a href="#involved" style="font-weight: 700">See all the ways to help ↑</a> Questions? Email <a href="mailto:contact@jamalholtzfordc.com" style="font-weight: 700">contact@jamalholtzfordc.com</a></span>
+</div>
+<div data-region="fvol">
+<sc-if value="{{ notVolSent }}" hint-placeholder-val="{{ true }}">
+<form id="f-vol" aria-label="Volunteer sign-up" style="position: relative; background: #FFFFFF; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 16px 40px rgba(22,43,103,.10)">
+<input type="text" name="_hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0">
+<div class="fgrid"><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">First name *<input type="text" name="First name" required autocomplete="given-name"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Last name *<input type="text" name="Last name" required autocomplete="family-name"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Email *<input type="email" name="Email" required autocomplete="email"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Mobile<input type="tel" name="Mobile" autocomplete="tel"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">ZIP code *<input type="text" name="ZIP code" required inputmode="numeric" autocomplete="postal-code"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Ward<select name="Ward"><option value="">Select your ward</option><option>Ward 1</option><option>Ward 2</option><option>Ward 3</option><option>Ward 4</option><option>Ward 5</option><option>Ward 6</option><option>Ward 7</option><option>Ward 8</option><option>Not sure</option></select></label></div>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px"><legend style="font-weight: 700; font-size: 15px; margin-bottom: 8px; color: #0B1A45">How would you like to help?</legend><div class="chk"><sc-for list="{{ volInterests }}" as="c" hint-placeholder-count="6"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; background: #FFFFFF; border: 2px solid #C9D4EE; border-radius: 12px; font-size: 15px; cursor: pointer; color: #0B1A45"><input type="checkbox" name="How they'd like to help" value="{{ c }}" style="width: 20px; height: 20px; accent-color: #2347C5; flex-shrink: 0">{{ c }}</label></sc-for></div></fieldset>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px"><legend style="font-weight: 700; font-size: 15px; margin-bottom: 8px; color: #0B1A45">When are you usually free?</legend><div class="chk"><sc-for list="{{ volTimes }}" as="c" hint-placeholder-count="4"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; background: #FFFFFF; border: 2px solid #C9D4EE; border-radius: 12px; font-size: 15px; cursor: pointer; color: #0B1A45"><input type="checkbox" name="Availability" value="{{ c }}" style="width: 20px; height: 20px; accent-color: #2347C5; flex-shrink: 0">{{ c }}</label></sc-for></div></fieldset>
+<div class="fgrid"><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Languages you speak besides English<input type="text" name="Languages" placeholder="e.g. Spanish, Amharic"></label><label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 14px">Anything else we should know?<input type="text" name="Notes"></label></div>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5A6A92">By submitting, you agree to receive campaign emails and, if you share a mobile number, recurring automated texts from Jamal Holtz For DC. Msg &amp; data rates may apply. Reply STOP to opt out. See our <a href="privacy-policy.html">Privacy Policy</a>.</p>
+<p class="ferr" role="alert" hidden style="margin: 0; font-size: 14px; color: #B42318; font-weight: 600">Sorry, that didn’t go through. Please try again, or email <a href="mailto:info@jamalholtzfordc.com">info@jamalholtzfordc.com</a>.</p>
+<button type="button" onClick="{{ sendVol }}" style="min-height: 54px; border: 0; border-radius: 12px; background: linear-gradient(90deg, #162B67, #2347C5); color: #FFFFFF; font-weight: 800; font-size: 16px; letter-spacing: .5px; cursor: pointer">{{ volBtn }}</button>
+</form>
+</sc-if>
+<sc-if value="{{ volSent }}" hint-placeholder-val="{{ false }}">
+<div class="reveal" role="status" style="background: linear-gradient(135deg, #0B1A45, #2347C5); color: #FFFFFF; border-radius: 22px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#00FFE0" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7 12.5l3 3 7-7"></path></svg><strong style="font-family: Poppins, sans-serif; font-size: 26px; font-weight: 900">Thank you!</strong><span style="color: #DCE6FF; font-size: 16px; line-height: 1.6">A member of our field team will reach out within a few days with upcoming trainings and shifts near you. In the meantime, follow @JamalHoltzDC for the latest.</span></div>
+</sc-if>
 </div>
 </div>
 </section>
