@@ -145,7 +145,7 @@ input[type=text],input[type=email],input[type=tel],input[type=number],select,tex
 
 
 const Page = (function(){
-  const regionKeys = { amt1:['amount'], amt2:['amount'], join:['joined'], join2:['joined2'], galtabs:['gal'], gallery:['gal','galMore'], galmore:['gal','galMore'], stmore:['stOpen'], mobmenu:['menu'], pri:['openPri'], faq:['faq'], pledge:['pledged'], fvol:['volSent'], fhost:['hostSent'], fsign:['signSent'], fupd:['updSent'] };
+  const regionKeys = { amt1:['amount'], amt2:['amount'], join:['joined'], join2:['joined2'], galtabs:['gal'], gallery:['gal','galMore'], galmore:['gal','galMore'], stmore:['stOpen'], mobmenu:['menu'], pri:['openPri'], faq:['faq'], pledge:['pledged'], fvol:['volSent'], fhost:['hostSent'], fsign:['signSent'], fupd:['updSent'], ballot:['marks'], count:['round'] };
   const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   const WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
   let comp, ctx, regions = {};

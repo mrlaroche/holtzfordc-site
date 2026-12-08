@@ -51,6 +51,8 @@ input,select,button{font-family:inherit}
 @media (max-width:600px){.st-photo{aspect-ratio:4/5 !important}.st-photo img{object-position:50% 12% !important}.st-quote{font-size:16px !important;padding:48px 18px 16px !important}}
 .fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}input,select,textarea{font-family:inherit;font-size:16px}form input[type=text],form input[type=email],form input[type=tel],form select,form textarea{min-height:48px;border:2px solid #C9D4EE;border-radius:12px;padding:10px 14px;box-sizing:border-box;width:100%;background:#FFFFFF;color:#0B1A45}@keyframes formIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}.reveal{animation:formIn .3s ease}@media (max-width:600px){.fgrid,.chk{grid-template-columns:1fr}}
 form input[type=checkbox]{min-height:0}
+
+/* practice ballot */#practice .oval:hover{background:#E6EEFF}#practice .oval[aria-pressed="true"]:hover{background:#2347C5}@media (max-width:900px){#practice .pr-grid{grid-template-columns:1fr !important}}@media (max-width:600px){#practice{padding:64px 0 !important}#practice h2{font-size:38px !important}#practice .oval{width:34px !important;height:34px !important}#practice .rcv-row{grid-template-columns:minmax(0,1fr) repeat(4,38px) !important;padding-left:10px !important}#practice [role=rowheader]{font-size:15px !important}#practice [role=rowheader] span{display:none !important}#practice [data-region=ballot]{padding:18px !important}#practice [role=columnheader]{font-size:11px !important}#practice .countdown{min-width:0 !important;width:100%;box-sizing:border-box}}
 /* compact home volunteer form */@media (min-width:901px){#volunteer .vol-photo{height:440px !important}}#f-vol{padding:24px !important;gap:12px !important}#f-vol .fgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 12px}#f-vol label{font-size:13px !important;gap:4px !important}#f-vol input[type=text],#f-vol input[type=email],#f-vol input[type=tel],#f-vol select{min-height:42px;padding:8px 12px;font-size:15px}#f-vol fieldset{gap:6px !important}#f-vol legend{font-size:14px !important;margin-bottom:6px !important}#f-vol .chk{display:flex;flex-wrap:wrap;gap:6px}#f-vol .chk label{min-height:0 !important;padding:6px 12px !important;border-radius:999px !important;font-size:13px !important;font-weight:600;gap:6px !important;flex-direction:row !important;align-items:center !important;border-width:1.5px !important}#f-vol .chk input{width:15px !important;height:15px !important}#f-vol .chk label:has(input:checked){background:#E6EEFF !important;border-color:#2347C5 !important}#f-vol p{font-size:11px !important}#f-vol button[type=button]{min-height:50px !important}@media (max-width:1100px) and (min-width:601px){#f-vol .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}#f-vol .fgrid ~ .fgrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}#f-vol fieldset,#f-vol .fgrid ~ .fgrid{margin-top:14px !important;padding-top:16px !important;border-top:1px solid #E3E9F7 !important}#f-vol legend{float:left;width:100%;margin-bottom:10px !important}#f-vol legend + *{clear:both}#f-vol .chk{gap:8px}#f-vol .fgrid ~ .fgrid + p{margin-top:6px !important}@media (max-width:600px){#f-vol .fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#f-vol .fgrid:first-of-type label:nth-child(3){grid-column:1/-1}#f-vol .chk{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#f-vol .chk label{border-radius:12px !important;padding:8px 10px !important}}
 
 .upd input{color:#0B1A45}
@@ -152,6 +154,78 @@ form input[type=checkbox]{min-height:0}
 </div>
 </section>
 
+<!-- PRACTICE BALLOT -->
+<section id="practice" style="position: relative; overflow: hidden; padding: 96px 0; background: linear-gradient(160deg, #0B1A45 0%, #162B67 60%, #1E3A8A 100%); color: #FFFFFF">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 36px">
+<div class="pr-head" style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-end; justify-content: space-between">
+<div style="max-width: 640px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-weight: 800; letter-spacing: 2px; font-size: 13px; color: #00FFE0">NEW WAY TO VOTE</span>
+<h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 900; font-size: 48px; line-height: 1.02; text-transform: uppercase">Practice your<br>ranked ballot.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #DCE6FF">On April 6 you can rank up to five candidates in order of preference. Ranking more candidates never hurts your first choice. Try it on the sample ballot below.</p>
+</div>
+<div class="countdown" role="group" aria-label="Election Day countdown" style="background: rgba(255,255,255,.08); border: 1px solid rgba(0,255,224,.35); border-radius: 20px; padding: 20px 26px; display: flex; flex-direction: column; gap: 12px; min-width: 280px">
+<div style="display: flex; align-items: baseline; gap: 10px"><strong style="font-family: Poppins, sans-serif; font-size: 56px; font-weight: 900; line-height: 1; color: #00FFE0">{{ daysLeft }}</strong><span style="font-weight: 700; font-size: 17px">{{ daysLabel }}</span></div>
+<span style="font-size: 15px; color: #DCE6FF">Special election: <strong style="color: #FFFFFF">Tuesday, April 6, 2027</strong></span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Vote%3A%20DC%20At-Large%20Council%20Special%20Election&dates=20270406/20270407&details=Rank%20Jamal%20Holtz%20%231.%20Find%20your%20vote%20center%20and%20hours%20at%20https%3A//dcboe.org.%20https%3A//jamalholtzfordc.com&location=Washington%2C%20DC" target="_blank" rel="noopener" style="background: #FFFFFF; color: #0B1A45; font-weight: 800; font-size: 14px; text-decoration: none; padding: 10px 14px; border-radius: 10px">+ Google Calendar<span class="sr-only"> (opens in a new tab)</span></a>
+<a href="data:text/calendar;charset=utf-8,BEGIN%3AVCALENDAR%0D%0AVERSION%3A2.0%0D%0APRODID%3A-//Jamal%20Holtz%20for%20DC//Election%20Day//EN%0D%0ABEGIN%3AVEVENT%0D%0AUID%3Adc-special-election-2027-04-06%40jamalholtzfordc.com%0D%0ADTSTAMP%3A20261208T000000Z%0D%0ADTSTART%3BVALUE%3DDATE%3A20270406%0D%0ADTEND%3BVALUE%3DDATE%3A20270407%0D%0ASUMMARY%3AVote%3A%20DC%20At-Large%20Council%20Special%20Election%0D%0ADESCRIPTION%3ARank%20Jamal%20Holtz%20%231.%20Find%20your%20vote%20center%20and%20hours%20at%20dcboe.org.%20jamalholtzfordc.com%0D%0ALOCATION%3AWashington%5C%2C%20DC%0D%0AEND%3AVEVENT%0D%0AEND%3AVCALENDAR%0D%0A" download="dc-special-election-april-6-2027.ics" style="background: transparent; color: #FFFFFF; border: 2px solid rgba(255,255,255,.6); font-weight: 800; font-size: 14px; text-decoration: none; padding: 8px 14px; border-radius: 10px">+ Apple / Outlook</a>
+</div>
+</div>
+</div>
+
+<div class="two pr-grid" style="align-items: start; gap: 32px">
+<div data-region="ballot" style="background: #FFFFFF; color: #0B1A45; border-radius: 22px; padding: 26px; box-shadow: 0 24px 50px rgba(0,0,0,.3); display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid #0B1A45; padding-bottom: 10px">
+<strong style="font-family: Poppins, sans-serif; font-size: 18px; font-weight: 900; text-transform: uppercase">Sample ballot</strong>
+<span style="font-size: 13px; color: #5A6A92">At-Large Member of the Council · Rank up to 4 choices</span>
+</div>
+<div class="rcv" role="table" aria-label="Practice ballot. Choose one ranking per candidate and one candidate per ranking." aria-describedby="rcv-help" style="display: flex; flex-direction: column; gap: 8px">
+<div role="row" class="rcv-row" style="display: grid; grid-template-columns: minmax(0,1fr) repeat(4, 56px); align-items: end; gap: 4px">
+<span role="columnheader" style="font-size: 13px; color: #5A6A92; font-weight: 700">Candidate</span>
+<sc-for list="{{ rankCols }}" as="rc" hint-placeholder-count="4"><span role="columnheader" style="font-size: 12px; color: #0B1A45; font-weight: 800; text-align: center; line-height: 1.2">{{ rc }}</span></sc-for>
+</div>
+<sc-for list="{{ ballotRows }}" as="row" hint-placeholder-count="4">
+<div role="row" class="rcv-row" style="display: grid; grid-template-columns: minmax(0,1fr) repeat(4, 56px); align-items: center; gap: 4px; background: {{ row.bg }}; border-radius: 14px; padding: 8px 0 8px 12px">
+<span role="rowheader" style="font-weight: 800; font-size: 16px">{{ row.name }}<span style="display: block; font-size: 12px; font-weight: 600; color: #5A6A92">{{ row.sub }}</span></span>
+<sc-for list="{{ row.cells }}" as="c" hint-placeholder-count="4">
+<span role="cell" style="display: flex; justify-content: center"><button type="button" id="{{ c.id }}" onClick="{{ c.pick }}" aria-pressed="{{ c.sel }}" aria-label="{{ c.label }}" class="oval" style="width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid #0B1A45; background: {{ c.bg }}; color: #FFFFFF; font-weight: 900; font-size: 15px; cursor: pointer; padding: 0">{{ c.mark }}</button></span>
+</sc-for>
+</div>
+</sc-for>
+<span id="rcv-help" class="sr-only">Each button fills in one oval. Press it again to clear it.</span>
+</div>
+<div role="status" aria-live="polite" style="min-height: 52px; border-radius: 14px; padding: 14px 16px; background: {{ fbBg }}; color: {{ fbFg }}; font-size: 15px; line-height: 1.5; font-weight: 600">{{ feedback }}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+<button type="button" onClick="{{ clearBallot }}" style="min-height: 44px; padding: 0 18px; border-radius: 12px; border: 2px solid #C9D4EE; background: #FFFFFF; color: #0B1A45; font-weight: 800; cursor: pointer">Clear ballot</button>
+<span style="font-size: 12px; color: #5A6A92">Practice only. Nothing is saved or sent.</span>
+</div>
+</div>
+
+<div data-region="count" style="display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<strong style="font-family: Poppins, sans-serif; font-size: 24px; font-weight: 900; text-transform: uppercase">How the count works</strong>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #DCE6FF">If no one wins more than half of first choices, the last-place candidate is eliminated and those ballots move to their next choice. This repeats until someone has a majority.</p>
+</div>
+<div role="group" aria-label="Counting rounds" style="display: flex; gap: 8px">
+<sc-for list="{{ roundTabs }}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.sel }}" style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #00FFE0; background: {{ t.bg }}; color: {{ t.fg }}; font-weight: 800; font-size: 14px; cursor: pointer">{{ t.label }}</button>
+</sc-for>
+</div>
+<div style="background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{ bars }}" as="b" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 6px; opacity: {{ b.op }}">
+<div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 700"><span>{{ b.name }}</span><span>{{ b.text }}</span></div>
+<div style="position: relative; height: 16px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden"><div class="bar" style="height: 100%; width: {{ b.w }}; border-radius: 999px; background: {{ b.color }}; transition: width .6s ease"></div><div aria-hidden="true" style="position: absolute; top: -2px; bottom: -2px; left: 50%; width: 2px; background: #FFFFFF; opacity: .7"></div></div>
+</div>
+</sc-for>
+<span style="font-size: 12px; color: #B8C4E6">White line = 50%, a majority.</span>
+</div>
+<p role="status" aria-live="polite" style="margin: 0; font-size: 16px; line-height: 1.6; color: #FFFFFF; font-weight: 600">{{ roundNote }}</p>
+<span style="font-size: 12px; color: #B8C4E6">Illustration with made-up numbers. Not a poll or a prediction. Official rules and the Board of Elections practice ballot: <a href="https://dcboe.org/rcv" target="_blank" rel="noopener" style="color: #00FFE0; font-weight: 700">dcboe.org/rcv<span class="sr-only"> (opens in a new tab)</span></a></span>
+</div>
+</div>
+</div>
+</section>
 <!-- GET INVOLVED -->
 <section id="involved" style="padding: 88px 0; background: #F4F7FF">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 32px">
@@ -283,7 +357,7 @@ form input[type=checkbox]{min-height:0}
 
 
 const Page = (function(){
-  const regionKeys = { amt1:['amount'], amt2:['amount'], join:['joined'], join2:['joined2'], galtabs:['gal'], gallery:['gal','galMore'], galmore:['gal','galMore'], stmore:['stOpen'], mobmenu:['menu'], pri:['openPri'], faq:['faq'], pledge:['pledged'], fvol:['volSent'], fhost:['hostSent'], fsign:['signSent'], fupd:['updSent'] };
+  const regionKeys = { amt1:['amount'], amt2:['amount'], join:['joined'], join2:['joined2'], galtabs:['gal'], gallery:['gal','galMore'], galmore:['gal','galMore'], stmore:['stOpen'], mobmenu:['menu'], pri:['openPri'], faq:['faq'], pledge:['pledged'], fvol:['volSent'], fhost:['hostSent'], fsign:['signSent'], fupd:['updSent'], ballot:['marks'], count:['round'] };
   const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
   const WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
   let comp, ctx, regions = {};
@@ -358,7 +432,7 @@ const Page = (function(){
 class Component extends DCLogic {
   constructor(props) {
     super(props); if (typeof document !== 'undefined') document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.state && this.state.menu) { this.setState({ menu: false }); this.focusBurger(); } });
-    this.state = { amount: 25, joined: false, joined2: false, gal: 'all', galMore: false, menu: false, openPri: '01', stOpen: false, volSent: false, volBusy: false, volErr: false, updSent: false, updBusy: false, updErr: false };
+    this.state = { amount: 25, joined: false, joined2: false, gal: 'all', galMore: false, menu: false, openPri: '01', stOpen: false, marks: [], round: 0, volSent: false, volBusy: false, volErr: false, updSent: false, updBusy: false, updErr: false };
   }
 
   sendForm(e, formName, key) {
@@ -385,6 +459,72 @@ class Component extends DCLogic {
       .catch(() => { this.state[key + 'Busy'] = false; if (btn) { btn.textContent = label; btn.disabled = false; } if (errEl) errEl.hidden = false; });
   }
   focusBurger() { setTimeout(() => { const b = document.querySelector('.burger'); if (b) b.focus(); }, 0); }
+
+  rcvToggle(ci, r) {
+    const key = ci + '-' + r;
+    const marks = (this.state.marks || []).slice();
+    const i = marks.indexOf(key);
+    if (i >= 0) marks.splice(i, 1); else marks.push(key);
+    this.setState({ marks });
+    setTimeout(() => { const b = document.getElementById('rc-' + key); if (b) b.focus(); }, 0);
+  }
+  rcvVals() {
+    const s = this.state;
+    const marks = s.marks || [];
+    const cands = [['Jamal Holtz', 'Jamal Holtz for DC'], ['Candidate B', 'Sample candidate'], ['Candidate C', 'Sample candidate'], ['Candidate D', 'Sample candidate']];
+    const ords = ['1st', '2nd', '3rd', '4th'];
+    const has = (ci, r) => marks.indexOf(ci + '-' + r) >= 0;
+    const ballotRows = cands.map(([name, sub], ci) => ({
+      name, sub, bg: ci === 0 ? '#EEF3FF' : '#F7F9FE',
+      cells: ords.map((o, r) => {
+        const on = has(ci, r);
+        return { id: 'rc-' + ci + '-' + r, sel: on ? 'true' : 'false', label: name + ', ' + o + ' choice', bg: on ? '#2347C5' : '#FFFFFF', mark: on ? String(r + 1) : '', pick: () => this.rcvToggle(ci, r) };
+      })
+    }));
+    // feedback, following DC Board of Elections ranking rules
+    let feedback = 'Fill in one oval per row and one per column. Start with your 1st choice.';
+    let fbBg = '#F4F7FF', fbFg = '#0B1A45';
+    if (marks.length) {
+      const problems = [];
+      const byRank = ords.map((o, r) => cands.map((c, ci) => has(ci, r) ? c[0] : null).filter(Boolean));
+      byRank.forEach((names, r) => { if (names.length > 1) problems.push('You gave ' + names.join(' and ') + ' the same ' + ords[r] + ' choice. On a real ballot your vote stops counting at that ranking.'); });
+      cands.forEach((c, ci) => { const n = ords.filter((o, r) => has(ci, r)).length; if (n > 1) problems.push('You ranked ' + c[0] + ' more than once. Only the highest ranking counts, so use your other rankings for other candidates.'); });
+      const used = byRank.map(n => n.length > 0);
+      const last = used.lastIndexOf(true);
+      let gap = 0, maxGap = 0;
+      for (let r = 0; r <= last; r++) { if (!used[r]) { gap++; maxGap = Math.max(maxGap, gap); } else gap = 0; }
+      if (maxGap >= 2) problems.push('You skipped two rankings in a row. On a real ballot, choices after that gap would not count.');
+      else if (maxGap === 1) problems.push('You skipped a ranking. Your vote still counts, but it is clearest to rank in order: 1st, 2nd, 3rd.');
+      if (problems.length) { feedback = problems.join(' '); fbBg = '#FFF4E5'; fbFg = '#7A3E00'; }
+      else {
+        const order = byRank.map((n, r) => n.length ? ords[r] + ': ' + n[0] : null).filter(Boolean).join(' · ');
+        const first = byRank[0][0];
+        feedback = 'Your ballot is marked correctly. ' + order + '.' + (first === 'Jamal Holtz' ? ' Thank you for ranking Jamal #1!' : ' Don’t forget to rank Jamal Holtz #1.');
+        fbBg = '#E7F8EF'; fbFg = '#0B5132';
+      }
+    }
+    // counting illustration
+    const rounds = [
+      { v: [38, 30, 20, 12], out: 3, note: 'Round 1: every ballot counts for its 1st choice. No one has more than 50%, so Candidate D, in last place, is eliminated.' },
+      { v: [44, 34, 22, 0], out: 2, note: 'Round 2: ballots that ranked Candidate D first now count for their next choice. Still no majority, so Candidate C is eliminated.' },
+      { v: [54, 46, 0, 0], out: -1, note: 'Round 3: Candidate C’s ballots move to their next choice. Jamal Holtz passes 50% and wins the majority.' }
+    ];
+    const rd = rounds[s.round || 0];
+    const colors = ['linear-gradient(90deg, #00FFE0, #3D7BFF)', '#8FA3D9', '#6E83BF', '#56699F'];
+    const bars = cands.map((c, i) => {
+      const elim = rounds.slice(0, (s.round || 0)).some(x => x.out === i);
+      return { name: c[0] + (elim ? ' (eliminated)' : ''), text: elim ? '0%' : rd.v[i] + '%', w: (elim ? 0 : rd.v[i]) + '%', color: colors[i], op: elim ? '.45' : '1' };
+    });
+    const roundTabs = rounds.map((x, i) => ({ label: 'Round ' + (i + 1), sel: (s.round || 0) === i ? 'true' : 'false', bg: (s.round || 0) === i ? '#00FFE0' : 'transparent', fg: (s.round || 0) === i ? '#0B1A45' : '#FFFFFF', pick: () => this.setState({ round: i }) }));
+    // countdown to Tuesday, April 6, 2027 (Eastern time)
+    const now = new Date();
+    const et = new Date(now.toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    const today = Date.UTC(et.getFullYear(), et.getMonth(), et.getDate());
+    const days = Math.round((Date.UTC(2027, 3, 6) - today) / 86400000);
+    const daysLeft = days > 0 ? String(days) : (days === 0 ? 'Today' : '');
+    const daysLabel = days > 1 ? 'days until Election Day' : (days === 1 ? 'day until Election Day' : (days === 0 ? 'is Election Day. Go vote!' : 'Election Day has passed'));
+    return { ballotRows, rankCols: ords.map(o => o + ' choice'), feedback, fbBg, fbFg, clearBallot: () => this.setState({ marks: [] }), bars, roundTabs, roundNote: rd.note, daysLeft, daysLabel };
+  }
   renderVals() {
     const s = this.state;
     const amounts = [25, 50, 75, 100].map(v => {
@@ -459,11 +599,12 @@ class Component extends DCLogic {
       amounts, priorities, roots, actions, stats, milestones, galTabs, photos, galHasMore, stMoreCls: this.state.stOpen ? 'st-more st-open' : 'st-more', stBtnLabel: this.state.stOpen ? 'Show less' : 'Read the full statement', stExpanded: this.state.stOpen ? 'true' : 'false', toggleSt: () => this.setState({ stOpen: !this.state.stOpen }), galCountLabel, showMore: () => this.setState({ galMore: true }),
       menuOpen: s.menu, menuClosed: !s.menu, menuExpanded: s.menu ? 'true' : 'false', menuLabel: s.menu ? 'Close menu' : 'Open menu',
       toggleMenu: () => { this.setState({ menu: !s.menu }); this.focusBurger(); }, closeMenu: () => this.setState({ menu: false }),
-      menuLinks: [{ label: 'Why I’m Running', href: '#why' }, { label: 'Statement', href: 'statement.html' }, { label: 'Watch: Meet Jamal', href: '#meet' }, { label: 'Volunteer', href: '#volunteer' }, { label: 'Get Involved', href: 'get-involved.html' }, { label: 'Voter Information', href: 'voter-information.html' }],
+      menuLinks: [{ label: 'Why I’m Running', href: '#why' }, { label: 'Statement', href: 'statement.html' }, { label: 'Watch: Meet Jamal', href: '#meet' }, { label: 'Practice Your Ballot', href: '#practice' }, { label: 'Volunteer', href: '#volunteer' }, { label: 'Get Involved', href: 'get-involved.html' }, { label: 'Voter Information', href: 'voter-information.html' }],
       donateLabel: s.amount === 'other' ? 'DONATE ANOTHER AMOUNT' : 'DONATE $' + s.amount,
       donateHref: 'https://secure.actblue.com/donate/jamalholtz?amount=' + s.amount + '&refcode=website_hero',
       donateHref2: 'https://secure.actblue.com/donate/jamalholtz?amount=' + s.amount + '&refcode=website_donate_band',
       joined: s.joined, notJoined: !s.joined, join: () => this.setState({ joined: true }),
+      ...this.rcvVals(),
       joined2: s.joined2, notJoined2: !s.joined2, join2: () => this.setState({ joined2: true }),
       volInterests: ['Knock doors', 'Phone banking', 'Text banking', 'Block captain', 'Events & tabling', 'Rides to the polls', 'Translation', 'Social media & content', 'Data & office help', 'Election Day poll greeter'],
       volTimes: ['Weekday daytime', 'Weekday evenings', 'Saturdays', 'Sundays'],
