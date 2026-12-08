@@ -43,6 +43,9 @@ input[type=text],input[type=email],input[type=tel],input[type=number],select,tex
 @media (max-width:900px){.two,.g3{grid-template-columns:1fr}.sub-img{position:relative !important;width:100% !important;height:300px !important;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%) !important;mask-image:linear-gradient(180deg,#000 70%,transparent 100%) !important}.sub-hero{display:flex;flex-direction:column}.sub-hero header{order:0}.sub-img{order:1}.sub-hero>div.wrap{order:2;padding-top:28px !important}.sub-hero .shade{display:none}}
 @media (max-width:600px){.fgrid,.chk{grid-template-columns:1fr}.big{font-size:40px !important}.toplinks{display:none !important}}
 @media (max-width:900px){.st-grid{grid-template-columns:1fr !important;gap:36px !important}.st-side{position:static !important}}@media (max-width:600px){#statement article{padding-left:20px !important}#statement h2{font-size:40px !important}.st-photo{aspect-ratio:4/5 !important}.st-quote{font-size:16px !important;padding:48px 18px 16px !important}}
+
+/* accessibility */.skip{position:absolute;left:12px;top:-120px;z-index:1000;background:#FFFFFF;color:#0B1A45 !important;font-weight:800;font-size:16px;padding:12px 18px;border-radius:10px;text-decoration:none;box-shadow:0 0 0 3px #2347C5}.skip:focus{top:12px}.sr-only{position:absolute !important;width:1px !important;height:1px !important;padding:0 !important;margin:-1px !important;overflow:hidden !important;clip:rect(0,0,0,0) !important;white-space:nowrap !important;border:0 !important}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,video:focus-visible,[tabindex]:not([tabindex="-1"]):focus-visible{outline:3px solid #2347C5 !important;outline-offset:2px !important;box-shadow:0 0 0 6px #FFFFFF !important}input[type=checkbox]:focus-visible{outline-offset:1px !important}[tabindex="-1"]:focus{outline:none}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+.toplinks{background:rgba(11,26,69,.78);padding:8px 18px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}.toplinks a{color:#FFFFFF !important}
 </style>
 <style>html{scroll-behavior:smooth}button{font-family:inherit}</style>
 </head>
@@ -50,6 +53,8 @@ input[type=text],input[type=email],input[type=tel],input[type=number],select,tex
 <div id="app"></div>
 <template id="page">
 <div style="font-family: Inter, system-ui, sans-serif; color: #0B1A45; background: #FFFFFF">
+<a class="skip" href="#content">Skip to main content</a>
+<main id="main">
 <section class="sub-hero" style="position: relative; background: #0B1A45; color: #FFFFFF; overflow: hidden">
 <img class="sub-img" src="assets/camp-hero.jpg" alt="" aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 58%; height: 100%; object-fit: cover; object-position: center 30%; display: block; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 15%, rgba(0,0,0,.7) 30%, #000 48%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 15%, rgba(0,0,0,.7) 30%, #000 48%)">
 <div class="shade" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #0B1A45 0%, #0B1A45 38%, rgba(11,26,69,.55) 52%, rgba(22,43,103,.18) 70%, rgba(22,43,103,.06) 100%)"></div>
@@ -63,11 +68,11 @@ input[type=text],input[type=email],input[type=tel],input[type=number],select,tex
 <div class="wrap" style="position: relative; padding-top: 56px; padding-bottom: 88px">
 <div style="max-width: 620px; display: flex; flex-direction: column; gap: 20px">
 <span style="align-self: flex-start; background: rgba(0,255,224,.14); border: 1px solid rgba(0,255,224,.5); color: #00FFE0; font-weight: 700; font-size: 13px; letter-spacing: 2px; padding: 8px 14px; border-radius: 999px">WHY I’M RUNNING</span>
-<h1 class="big" style="margin: 0; font-family: Poppins, sans-serif; font-weight: 900; font-size: 60px; line-height: 1; letter-spacing: -1px; text-transform: uppercase">Called to serve.<br><span style="background: linear-gradient(90deg, #00FFE0 0%, #6FA8FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent">Ready to earn it.</span></h1>
+<h1 id="content" tabindex="-1" class="big" style="margin: 0; font-family: Poppins, sans-serif; font-weight: 900; font-size: 60px; line-height: 1; letter-spacing: -1px; text-transform: uppercase">Called to serve.<br><span style="background: linear-gradient(90deg, #00FFE0 0%, #6FA8FF 100%); -webkit-background-clip: text; background-clip: text; color: transparent">Ready to earn it.</span></h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #DCE6FF">In his own words, Jamal Holtz explains why he is putting his next steps in the hands of DC voters and seeking election to an at-large seat on the Council.</p>
 <nav aria-label="On this page" style="display: flex; flex-wrap: wrap; gap: 10px">
 <a href="#statement" style="background: linear-gradient(90deg, #00FFE0, #3D7BFF); color: #0B1A45; font-weight: 800; text-decoration: none; padding: 13px 20px; border-radius: 12px">Read the statement</a>
-<a href="https://forms.gle/CeJ1hM4pwFCFarBN8" target="_blank" rel="noopener" style="background: #FFFFFF; color: #0B1A45; font-weight: 800; text-decoration: none; padding: 13px 20px; border-radius: 12px">Volunteer</a>
+<a href="get-involved.html#volunteer" style="background: #FFFFFF; color: #0B1A45; font-weight: 800; text-decoration: none; padding: 13px 20px; border-radius: 12px">Volunteer</a>
 </nav>
 </div>
 </div>
@@ -104,11 +109,12 @@ input[type=text],input[type=email],input[type=tel],input[type=number],select,tex
 <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
 <div style="max-width: 640px"><h2 style="margin: 0; font-family: Poppins, sans-serif; font-weight: 900; font-size: 40px; line-height: 1.05; text-transform: uppercase">Put your next steps with ours.</h2><p style="margin: 10px 0 0; font-size: 17px; color: #E3EBFF">Knock doors, make calls, host neighbors or chip in. Every ward, every voice.</p></div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="https://forms.gle/CeJ1hM4pwFCFarBN8" target="_blank" rel="noopener" style="background: #0B1A45; color: #FFFFFF; font-weight: 800; text-decoration: none; padding: 16px 26px; border-radius: 12px">Sign up to volunteer →</a>
+<a href="get-involved.html#volunteer" style="background: #0B1A45; color: #FFFFFF; font-weight: 800; text-decoration: none; padding: 16px 26px; border-radius: 12px">Sign up to volunteer →</a>
 <a href="index.html#donate" style="background: #FFFFFF; color: #0B1A45; font-weight: 800; text-decoration: none; padding: 16px 26px; border-radius: 12px">Donate</a>
 </div>
 </div>
 </section>
+</main>
 <footer style="background: #060F2B; color: #B8C4E6; padding: 44px 0 32px">
 <div class="wrap" style="display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center">
