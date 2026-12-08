@@ -28,6 +28,16 @@
  ],
  "redirects": [
   {
+   "source": "/volunteer",
+   "destination": "https://forms.gle/CeJ1hM4pwFCFarBN8",
+   "permanent": false
+  },
+  {
+   "source": "/vote",
+   "destination": "/voter-information",
+   "permanent": false
+  },
+  {
    "source": "/donate",
    "destination": "https://secure.actblue.com/donate/jamalholtz?refcode=jamalholtzfordc_donate",
    "permanent": false
