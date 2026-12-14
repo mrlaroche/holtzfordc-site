@@ -29,7 +29,7 @@
  "redirects": [
   {
    "source": "/volunteer",
-   "destination": "https://forms.gle/CeJ1hM4pwFCFarBN8",
+   "destination": "/#volunteer",
    "permanent": false
   },
   {
