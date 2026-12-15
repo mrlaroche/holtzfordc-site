@@ -60,7 +60,7 @@ form input[type=checkbox]{min-height:0}
 @media (min-width:901px) and (max-width:1200px){.hero-img{object-position:52% 30% !important}}
 
 /* accessibility */.skip{position:absolute;left:12px;top:-120px;z-index:1000;background:#FFFFFF;color:#0B1A45 !important;font-weight:800;font-size:16px;padding:12px 18px;border-radius:10px;text-decoration:none;box-shadow:0 0 0 3px #2347C5}.skip:focus{top:12px}.sr-only{position:absolute !important;width:1px !important;height:1px !important;padding:0 !important;margin:-1px !important;overflow:hidden !important;clip:rect(0,0,0,0) !important;white-space:nowrap !important;border:0 !important}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,video:focus-visible,[tabindex]:not([tabindex="-1"]):focus-visible{outline:3px solid #2347C5 !important;outline-offset:2px !important;box-shadow:0 0 0 6px #FFFFFF !important}input[type=checkbox]:focus-visible{outline-offset:1px !important}[tabindex="-1"]:focus{outline:none}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
-.pet-bar:hover span span:last-child{background:#162B67}
+.pet-bar:hover .pet-pill{background:#162B67}
 </style>
 <style>html{scroll-behavior:smooth}button{font-family:inherit}</style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script></head>
@@ -74,8 +74,8 @@ form input[type=checkbox]{min-height:0}
 <!-- HERO -->
 <a href="petition.html" class="pet-bar" style="display: block; background: linear-gradient(90deg, #00FFE0, #3D7BFF); color: #0B1A45; text-decoration: none; position: relative; z-index: 6">
 <span class="wrap" style="display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; padding-top: 11px; padding-bottom: 11px; font-weight: 700; font-size: 15px; text-align: center">
-<span>Help put Jamal on the ballot: <strong id="pet-left" style="font-weight: 900">1,600</strong> signatures to go.</span>
-<span style="display: inline-flex; align-items: center; gap: 6px; background: #0B1A45; color: #FFFFFF; font-weight: 800; padding: 7px 16px; border-radius: 999px; font-size: 14px; white-space: nowrap">Sign the petition <span aria-hidden="true">→</span></span>
+<span style="display: inline-flex; align-items: center; gap: 10px; text-align: left"><img src="assets/sign-icon.png" alt="" aria-hidden="true" width="47" height="28" style="display: block; height: 28px; width: auto; flex: none"><span>Help put Jamal on the ballot: <strong id="pet-left" style="font-weight: 900">1,600</strong> signatures to go.</span></span>
+<span class="pet-pill" style="display: inline-flex; align-items: center; gap: 6px; background: #0B1A45; color: #FFFFFF; font-weight: 800; padding: 7px 16px; border-radius: 999px; font-size: 14px; white-space: nowrap">Sign the petition <span aria-hidden="true">→</span></span>
 </span>
 </a>
 <section id="top" class="hero" style="position: relative; background: #0B1A45; color: #FFFFFF; overflow: hidden">
