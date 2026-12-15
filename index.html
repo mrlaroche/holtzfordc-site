@@ -60,6 +60,7 @@ form input[type=checkbox]{min-height:0}
 @media (min-width:901px) and (max-width:1200px){.hero-img{object-position:52% 30% !important}}
 
 /* accessibility */.skip{position:absolute;left:12px;top:-120px;z-index:1000;background:#FFFFFF;color:#0B1A45 !important;font-weight:800;font-size:16px;padding:12px 18px;border-radius:10px;text-decoration:none;box-shadow:0 0 0 3px #2347C5}.skip:focus{top:12px}.sr-only{position:absolute !important;width:1px !important;height:1px !important;padding:0 !important;margin:-1px !important;overflow:hidden !important;clip:rect(0,0,0,0) !important;white-space:nowrap !important;border:0 !important}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,video:focus-visible,[tabindex]:not([tabindex="-1"]):focus-visible{outline:3px solid #2347C5 !important;outline-offset:2px !important;box-shadow:0 0 0 6px #FFFFFF !important}input[type=checkbox]:focus-visible{outline-offset:1px !important}[tabindex="-1"]:focus{outline:none}@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+.pet-bar:hover span span:last-child{background:#162B67}
 </style>
 <style>html{scroll-behavior:smooth}button{font-family:inherit}</style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script></head>
@@ -71,6 +72,12 @@ form input[type=checkbox]{min-height:0}
 
 <main id="main">
 <!-- HERO -->
+<a href="petition.html" class="pet-bar" style="display: block; background: linear-gradient(90deg, #00FFE0, #3D7BFF); color: #0B1A45; text-decoration: none; position: relative; z-index: 6">
+<span class="wrap" style="display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; padding-top: 11px; padding-bottom: 11px; font-weight: 700; font-size: 15px; text-align: center">
+<span><span aria-hidden="true">✍️ </span>Help put Jamal on the ballot: <strong id="pet-left" style="font-weight: 900">1,600</strong> signatures to go.</span>
+<span style="display: inline-flex; align-items: center; gap: 6px; background: #0B1A45; color: #FFFFFF; font-weight: 800; padding: 7px 16px; border-radius: 999px; font-size: 14px; white-space: nowrap">Sign the petition <span aria-hidden="true">→</span></span>
+</span>
+</a>
 <section id="top" class="hero" style="position: relative; background: #0B1A45; color: #FFFFFF; overflow: hidden">
 <img class="hero-img" src="assets/IMG_3127.jpg" alt="Jamal Holtz leaning in to hold the hands of a senior resident in a wheelchair at a luncheon" style="position: absolute; top: 0; right: 0; width: 62%; height: 100%; object-fit: cover; object-position: 45% 30%; display: block; -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.3) 10%, rgba(0,0,0,.75) 22%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.3) 10%, rgba(0,0,0,.75) 22%, #000 34%)">
 <div class="hero-shade" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #0B1A45 0%, #0B1A45 38%, rgba(11,26,69,.55) 52%, rgba(22,43,103,.18) 70%, rgba(22,43,103,.06) 100%)"></div>
@@ -440,7 +447,7 @@ const Page = (function(){
       el.setAttribute(name, interp(val, scope));
     }
     if (n.hasAttribute('data-region')) regions[n.getAttribute('data-region')] = { tpl: n, live: el };
-    renderChildren(n.content || n, scope, el);
+    renderChildren((n.content instanceof DocumentFragment) ? n.content : n, scope, el);
     out.appendChild(el);
   }
   function mount(){
@@ -471,6 +478,7 @@ const Page = (function(){
 class Component extends DCLogic {
   constructor(props) {
     super(props); if (typeof document !== 'undefined') document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && this.state && this.state.menu) { this.setState({ menu: false }); this.focusBurger(); } });
+    if (typeof window !== 'undefined' && /(^|\.)jamalholtzfordc\.com$/.test(location.hostname)) setTimeout(() => { fetch('https://script.google.com/macros/s/AKfycbzbZ1FqZGXqWRiqdyugP6PA6TOlnmIIPwC2esBDldqEuypO_6VoJTuAW5GU9YiTju03Wg/exec?count=1', { credentials: 'omit' }).then(r => r.json()).then(d => { const el = document.getElementById('pet-left'); if (el && typeof d.left === 'number') el.textContent = d.left.toLocaleString('en-US'); }).catch(() => {}); }, 0);
     this.state = { amount: 25, joined: false, joined2: false, gal: 'all', galMore: false, menu: false, openPri: '01', stOpen: false, marks: [], round: 0, volSent: false, volBusy: false, volErr: false, updSent: false, updBusy: false, updErr: false };
   }
 
@@ -638,7 +646,7 @@ class Component extends DCLogic {
       amounts, priorities, roots, actions, stats, milestones, galTabs, photos, galHasMore, stMoreCls: this.state.stOpen ? 'st-more st-open' : 'st-more', stBtnLabel: this.state.stOpen ? 'Show less' : 'Read the full statement', stExpanded: this.state.stOpen ? 'true' : 'false', toggleSt: () => this.setState({ stOpen: !this.state.stOpen }), galCountLabel, showMore: () => this.setState({ galMore: true }),
       menuOpen: s.menu, menuClosed: !s.menu, menuExpanded: s.menu ? 'true' : 'false', menuLabel: s.menu ? 'Close menu' : 'Open menu',
       toggleMenu: () => { this.setState({ menu: !s.menu }); this.focusBurger(); }, closeMenu: () => this.setState({ menu: false }),
-      menuLinks: [{ label: 'Why I’m Running', href: '#why' }, { label: 'My Priorities', href: '#priorities' }, { label: 'Statement', href: 'statement.html' }, { label: 'Watch: Meet Jamal', href: '#meet' }, { label: 'Practice Your Ballot', href: '#practice' }, { label: 'Volunteer', href: '#volunteer' }, { label: 'Get Involved', href: 'get-involved.html' }, { label: 'Voter Information', href: 'voter-information.html' }],
+      menuLinks: [ { label: 'Sign the Petition', href: 'petition.html' },{ label: 'Why I’m Running', href: '#why' }, { label: 'My Priorities', href: '#priorities' }, { label: 'Statement', href: 'statement.html' }, { label: 'Watch: Meet Jamal', href: '#meet' }, { label: 'Practice Your Ballot', href: '#practice' }, { label: 'Volunteer', href: '#volunteer' }, { label: 'Get Involved', href: 'get-involved.html' }, { label: 'Voter Information', href: 'voter-information.html' }],
       donateLabel: s.amount === 'other' ? 'DONATE ANOTHER AMOUNT' : 'DONATE $' + s.amount,
       donateHref: 'https://secure.actblue.com/donate/jamalholtz?amount=' + s.amount + '&refcode=website_hero',
       donateHref2: 'https://secure.actblue.com/donate/jamalholtz?amount=' + s.amount + '&refcode=website_donate_band',

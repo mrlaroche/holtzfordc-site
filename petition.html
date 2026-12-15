@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Registered DC voters can sign Jamal Holtz’s nominating petition online in about five minutes. Help put Jamal on the April 6, 2027 special election ballot.">
+<link rel="canonical" href="https://jamalholtzfordc.com/petition">
+<meta name="theme-color" content="#0B1A45">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jamal Holtz for DC">
+<meta property="og:title" content="Sign the Petition: Put Jamal Holtz on the Ballot | Jamal Holtz for DC">
+<meta property="og:description" content="Registered DC voters can sign Jamal Holtz’s nominating petition online in about five minutes. Help put Jamal on the April 6, 2027 special election ballot.">
+<meta property="og:url" content="https://jamalholtzfordc.com/petition">
+<meta property="og:image" content="https://jamalholtzfordc.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jamal Holtz for DC Council At-Large: New Generation. Running for all of DC. Special Election April 6, 2027.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sign the Petition: Put Jamal Holtz on the Ballot | Jamal Holtz for DC">
+<meta name="twitter:description" content="Registered DC voters can sign Jamal Holtz’s nominating petition online in about five minutes. Help put Jamal on the April 6, 2027 special election ballot.">
+<meta name="twitter:image" content="https://jamalholtzfordc.com/og-image.jpg">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Jamal Holtz for DC", "url": "https://jamalholtzfordc.com/"}, {"@context": "https://schema.org", "@type": "Person", "name": "Jamal Holtz", "url": "https://jamalholtzfordc.com/", "image": "https://jamalholtzfordc.com/og-image.jpg", "description": "Fourth-generation native Washingtonian and candidate for DC Council At-Large in the April 6, 2027 special election.", "email": "info@jamalholtzfordc.com", "sameAs": ["https://www.instagram.com/jamalholtzdc/"]}, {"@context": "https://schema.org", "@type": "Organization", "name": "Jamal Holtz For DC", "url": "https://jamalholtzfordc.com/", "email": "info@jamalholtzfordc.com", "address": {"@type": "PostalAddress", "streetAddress": "2000 2nd Street SW", "addressLocality": "Washington", "addressRegion": "DC", "postalCode": "20024", "addressCountry": "US"}, "contactPoint": [{"@type": "ContactPoint", "contactType": "general", "email": "info@jamalholtzfordc.com"}, {"@type": "ContactPoint", "contactType": "customer support", "email": "contact@jamalholtzfordc.com"}]}]</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign the Petition: Put Jamal Holtz on the Ballot | Jamal Holtz for DC</title>
+<meta name="description" content="Campaign website mockup for Jamal Holtz, DC Council At-Large. For internal testing only.">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+<style>
+body{margin:0}
+.pt{font-family:Inter,system-ui,sans-serif;color:#0B1A45;background:#F4F7FF}
+.pt *{box-sizing:border-box}
+.pt [hidden]{display:none !important}
+.pt .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 32px}
+.pt h1,.pt h2,.pt h3{font-family:Poppins,sans-serif}
+.pt .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pt a{color:#2347C5}
+.pt :focus-visible{outline:3px solid #00B8A3;outline-offset:3px;border-radius:6px}
+.pt .lbl{display:flex;flex-direction:column;gap:8px;font-weight:700;font-size:15px}
+.pt .lbl span.req{color:#C2185B}
+.pt .inp{min-height:52px;border:2px solid #C9D4EE;border-radius:12px;padding:12px 14px;font:500 17px Inter,sans-serif;color:#0B1A45;background:#FFFFFF;width:100%}
+.pt .inp:focus{border-color:#2347C5;outline:none;box-shadow:0 0 0 4px rgba(35,71,197,.15)}
+.pt .help{font-weight:500;font-size:14px;color:#5A6A92;line-height:1.5}
+.pt .btn{min-height:54px;padding:0 26px;border-radius:14px;border:0;font:800 17px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.pt .btn-pri{background:linear-gradient(90deg,#2347C5,#3D7BFF);color:#FFFFFF}
+.pt .btn-sec{background:#FFFFFF;color:#0B1A45;border:2px solid #C9D4EE}
+.pt .card{background:#FFFFFF;border-radius:24px;box-shadow:0 18px 40px rgba(11,26,69,.08);border:1px solid #DCE6FF}
+.pt .pad{position:relative;border:2px dashed #9FB2E0;border-radius:16px;background:#FBFCFF;height:190px;touch-action:none}
+.pt .pad canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:14px;cursor:crosshair}
+.pt .pad .line{position:absolute;left:24px;right:24px;bottom:46px;border-bottom:2px solid #C9D4EE;pointer-events:none}
+.pt .pad .x{position:absolute;left:24px;bottom:52px;font:800 22px Poppins,sans-serif;color:#9FB2E0;pointer-events:none}
+.pt .pad .hint{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:13px;font-weight:600;color:#56658C;pointer-events:none}
+.pt .err{display:none;margin:0;color:#B00020;font-weight:700;font-size:15px}
+.pt .err.on{display:block}
+.pt .stepper{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.pt .stepper li{flex:1;display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:800;color:#56658C;letter-spacing:.5px}
+.pt .stepper li .bar{height:6px;border-radius:99px;background:#DCE6FF}
+.pt .stepper li.on{color:#2347C5}
+.pt .stepper li.on .bar{background:linear-gradient(90deg,#00FFE0,#3D7BFF)}
+.pt details{border-bottom:1px solid #DCE6FF;padding:18px 0}
+.pt details summary{cursor:pointer;font-weight:800;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.pt details summary::-webkit-details-marker{display:none}
+.pt details summary::after{content:"+";font:900 22px Poppins,sans-serif;color:#2347C5}
+.pt details[open] summary::after{content:"–"}
+.pt details p{margin:12px 0 0;font-size:16px;line-height:1.65;color:#33406A}
+.pt .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pt .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pt .sheet{font-family:"Times New Roman",Georgia,serif;color:#111}
+.pt .sheet table{width:100%;border-collapse:collapse;font-size:12px}
+.pt .sheet th,.pt .sheet td{border:1px solid #444;padding:6px;text-align:left;vertical-align:middle}
+.pt .sheet td img{height:34px;display:block}
+@media (max-width:860px){.pt .g2,.pt .g3{grid-template-columns:1fr}.pt .wrap{padding:0 18px}.pt .hero-grid{grid-template-columns:1fr !important}.pt .tracker-num{font-size:64px !important}.pt .hdr-nav{display:none !important}}
+@media (prefers-reduced-motion:reduce){.pt *{transition:none !important;animation:none !important}}
+</style>
+<style>html{scroll-behavior:smooth}button{font-family:inherit}</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script></head>
+<body>
+<div id="app"></div>
+<template id="page">
+
+<div class="pt" style="width: 100%">
+
+
+<a href="#sign" class="sr-only" style="position: absolute">Skip to the petition</a>
+<header style="background: #0B1A45">
+<div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px">
+<a href="index.html" aria-label="Jamal Holtz for DC home"><img src="assets/logoB-white-1600.png" alt="Jamal Holtz for DC Council At-Large" style="height: 52px; width: auto; display: block"></a>
+<nav class="hdr-nav" aria-label="Petition page" style="display: flex; gap: 26px; align-items: center">
+<a href="#how" style="color: #FFFFFF; font-weight: 700; text-decoration: none">How it works</a>
+<a href="#sign" style="color: #FFFFFF; font-weight: 700; text-decoration: none">Sign online</a>
+<a href="#faq" style="color: #FFFFFF; font-weight: 700; text-decoration: none">FAQ</a>
+</nav>
+</div>
+</header>
+
+<main id="main">
+
+<section aria-labelledby="hero-h" style="position: relative; overflow: hidden; background: radial-gradient(1200px 520px at 85% 10%, rgba(0,255,224,.16), rgba(0,255,224,0)), linear-gradient(160deg, #0B1A45 0%, #162B67 55%, #2347C5 100%); color: #FFFFFF; padding: 72px 0 84px">
+<img src="assets/petition-bg.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; opacity: .3; mix-blend-mode: luminosity; filter: grayscale(.3) contrast(1.05); pointer-events: none">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,26,69,.72) 0%, rgba(11,26,69,.35) 55%, rgba(22,43,103,.15) 100%), linear-gradient(180deg, rgba(11,26,69,0) 60%, rgba(11,26,69,.55) 100%); pointer-events: none"></div>
+<div class="wrap hero-grid" style="position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span style="font-weight: 800; letter-spacing: 3px; font-size: 13px; color: #00FFE0">NOMINATING PETITION · DC COUNCIL AT-LARGE</span>
+<h1 id="hero-h" style="margin: 0; font-weight: 900; font-size: 60px; line-height: 1.02; text-transform: uppercase">Put Jamal on<br><span style="color: #00FFE0">the ballot.</span></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.6; color: #DCE6FF; max-width: 600px">To appear on the April 6, 2027 special election ballot, Jamal needs signatures from registered DC voters. Signing takes about five minutes from your phone or computer, and it doesn't commit you to anything except giving DC a choice.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<a class="btn btn-pri" href="#sign" style="background: linear-gradient(90deg,#00FFE0,#3D7BFF); color: #0B1A45">Sign the petition</a>
+</div>
+</div>
+
+<div class="card" role="region" aria-labelledby="trk-h" style="background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); box-shadow: none; padding: 34px; color: #FFFFFF; backdrop-filter: blur(6px)">
+<h2 id="trk-h" style="margin: 0 0 6px; font-size: 16px; font-weight: 800; letter-spacing: 2px; color: #00FFE0; text-transform: uppercase">Signatures still needed</h2>
+<p style="margin: 0; display: flex; align-items: baseline; gap: 12px"><span class="tracker-num" id="trk-left" aria-live="polite" style="font: 900 92px/1 Poppins, sans-serif; letter-spacing: -2px">{{ leftFmt }}</span><span style="font-weight: 700; font-size: 18px; color: #DCE6FF">to go</span></p>
+<div aria-hidden="true" style="margin-top: 22px; height: 16px; border-radius: 99px; background: rgba(255,255,255,.16); overflow: hidden"><div id="trk-bar" style="height: 100%; width: {{ pct }}%; border-radius: 99px; background: linear-gradient(90deg,#00FFE0,#3D7BFF); transition: width .6s ease"></div></div>
+<p id="trk-meta" style="margin: 12px 0 0; display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; color: #DCE6FF"><span><span id="trk-have">{{ haveFmt }}</span> of {{ goalFmt }} signed</span><span id="trk-pct">{{ pct }}%</span></p>
+<div style="margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px">
+<div style="background: rgba(11,26,69,.45); border-radius: 16px; padding: 16px"><strong style="display: block; font: 900 34px/1.05 Poppins, sans-serif">{{ daysLeft }}</strong><span style="font-size: 14px; font-weight: 600; color: #DCE6FF">days until petitions are due, Jan 6, 2027 at 5 p.m.</span></div>
+<div style="background: rgba(11,26,69,.45); border-radius: 16px; padding: 16px"><strong style="display: block; font: 900 34px/1.05 Poppins, sans-serif">{{ perDay }}</strong><span style="font-size: 14px; font-weight: 600; color: #DCE6FF">signatures a day keeps us on track</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="how" aria-labelledby="how-h" style="padding: 76px 0 30px">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 30px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 760px">
+<span style="font-weight: 800; letter-spacing: 2px; font-size: 13px; color: #2347C5">BEFORE YOU START</span>
+<h2 id="how-h" style="margin: 0; font-weight: 900; font-size: 42px; line-height: 1.05; text-transform: uppercase">Three quick checks</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #33406A">The Board of Elections only counts signatures that meet its rules. These checks make sure yours counts.</p>
+</div>
+<ol class="g3" style="list-style: none; margin: 0; padding: 0">
+<li class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 12px"><span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 14px; background: #EAF0FF; color: #2347C5; display: grid; place-items: center; font: 900 22px Poppins, sans-serif">1</span><h3 style="margin: 0; font-size: 22px; font-weight: 800">You're a registered DC voter</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #33406A">Any registered, active DC voter can sign, from any ward or party. Not sure? <a href="https://www.dcboe.org/Voters/Register-To-Vote/Register-to-Vote" target="_blank" rel="noopener">Check your registration with the DC Board of Elections<span class="sr-only"> (opens in a new tab)</span></a> or call (202) 727-2525.</p></li>
+<li class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 12px"><span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 14px; background: #EAF0FF; color: #2347C5; display: grid; place-items: center; font: 900 22px Poppins, sans-serif">2</span><h3 style="margin: 0; font-size: 22px; font-weight: 800">Use your registered address</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #33406A">Write the home address the Board has on file for you, not a P.O. box. If you've moved, update your registration first so your signature counts.</p></li>
+<li class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 12px"><span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 14px; background: #EAF0FF; color: #2347C5; display: grid; place-items: center; font: 900 22px Poppins, sans-serif">3</span><h3 style="margin: 0; font-size: 22px; font-weight: 800">Sign with your own hand</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #33406A">Draw your signature with a finger, mouse or stylus. Typed or font signatures aren't accepted. You'll sign twice: once as the voter and once as the circulator of your own sheet.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="sign" aria-labelledby="sign-h" style="padding: 50px 0 40px">
+<div class="wrap">
+<div class="card" style="padding: 44px; display: flex; flex-direction: column; gap: 30px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 800; letter-spacing: 2px; font-size: 13px; color: #2347C5">SIGN ONLINE</span>
+<h2 id="sign-h" style="margin: 0; font-weight: 900; font-size: 38px; line-height: 1.05; text-transform: uppercase">Sign Jamal's nominating petition</h2>
+</div>
+<ol class="stepper" aria-label="Progress">
+<li id="stp-1" class="on" aria-current="step"><span class="bar"></span>1 · YOUR INFO</li>
+<li id="stp-2"><span class="bar"></span>2 · YOUR SIGNATURE</li>
+<li id="stp-3"><span class="bar"></span>3 · CIRCULATOR AFFIDAVIT</li>
+<li id="stp-4"><span class="bar"></span>4 · REVIEW &amp; SEND</li>
+</ol>
+<p id="step-announce" class="sr-only" aria-live="polite">Step 1 of 4: your information</p>
+
+<form id="pet-form" novalidate onSubmit="{{ noSubmit }}" style="display: flex; flex-direction: column; gap: 28px">
+
+<fieldset id="ps-1" style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px">
+<legend style="font: 800 24px Poppins, sans-serif; margin-bottom: 18px">Step 1: Your information as a voter</legend>
+<div class="g2">
+<label class="lbl"><span>Printed full name <span class="req" aria-hidden="true">*</span></span><input class="inp" id="v-name" name="Printed name" autocomplete="name" required maxlength="80"><span class="help">As it appears on your voter registration.</span></label>
+<label class="lbl"><span>Date signed <span class="req" aria-hidden="true">*</span></span><input class="inp" id="v-date" name="Date signed" type="date" required value="{{ today }}"></label>
+</div>
+<label class="lbl"><span>Registered DC home address <span class="req" aria-hidden="true">*</span></span><input class="inp" id="v-addr" name="Registered address" autocomplete="street-address" required maxlength="120" placeholder="Street address, apartment"><span class="help">The address the Board of Elections has on file. No P.O. boxes.</span></label>
+<div class="g2">
+<label class="lbl"><span>ZIP code <span class="req" aria-hidden="true">*</span></span><input class="inp" id="v-zip" name="ZIP code" inputmode="numeric" autocomplete="postal-code" required pattern="200[0-9]{2}" maxlength="5"><span class="help">DC ZIP codes start with 200.</span></label>
+<label class="lbl"><span>Email <span class="req" aria-hidden="true">*</span></span><input class="inp" id="v-email" name="Email" type="email" autocomplete="email" required maxlength="120"><span class="help">Only used if there's a problem with your sheet.</span></label>
+</div>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.5; font-weight: 600"><input type="checkbox" id="v-reg" required style="width: 22px; height: 22px; margin-top: 2px; accent-color: #2347C5">I am a registered voter in the District of Columbia, and the address above is where I'm registered.</label>
+<p id="err-1" class="err" role="alert">Please fill in every required field and confirm you're a registered DC voter.</p>
+<div style="display: flex; justify-content: flex-end"><button type="button" class="btn btn-pri" onClick="{{ go2 }}">Continue to signature</button></div>
+</fieldset>
+
+<fieldset id="ps-2" hidden style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px">
+<legend style="font: 800 24px Poppins, sans-serif; margin-bottom: 18px">Step 2: Draw your voter signature</legend>
+<p class="help" style="margin: 0; font-size: 16px">Sign the way you normally sign. This goes on row 1 of your petition sheet.</p>
+<div class="pad" id="pad-voter"><canvas id="cv-voter" role="img" aria-label="Voter signature area. Draw your signature with a finger, mouse or stylus." onPointerDown="{{ padDown }}" onPointerMove="{{ padMove }}" onPointerUp="{{ padUp }}" onPointerLeave="{{ padUp }}"></canvas><span class="x" aria-hidden="true">×</span><span class="line" aria-hidden="true"></span><span class="hint">Sign above the line</span></div>
+<p id="err-2" class="err" role="alert">Please draw your signature in the box.</p>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px"><div style="display: flex; gap: 10px"><button type="button" class="btn btn-sec" onClick="{{ back1 }}">Back</button><button type="button" class="btn btn-sec" onClick="{{ clearVoter }}">Clear signature</button></div><button type="button" class="btn btn-pri" onClick="{{ go3 }}">Continue to affidavit</button></div>
+</fieldset>
+
+<fieldset id="ps-3" hidden style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px">
+<legend style="font: 800 24px Poppins, sans-serif; margin-bottom: 18px">Step 3: Sign as the circulator of your own sheet</legend>
+<div style="background: #EAF0FF; border-radius: 16px; padding: 20px 22px; font-size: 16px; line-height: 1.6; color: #22305A"><strong>Why sign twice?</strong> DC requires every petition sheet to have a circulator who witnessed each signature. When you sign remotely, you're the only person who saw yourself sign, so the Board's guidance is that you serve as the circulator of your own sheet. <a href="#affidavit-text">Read the circulator affidavit</a> before signing.</div>
+<div><button type="button" class="btn btn-sec" onClick="{{ copyDetails }}">Copy my voter details</button></div>
+<div class="g2">
+<label class="lbl"><span>Circulator printed name <span class="req" aria-hidden="true">*</span></span><input class="inp" id="c-name" name="Circulator name" required maxlength="80"></label>
+<label class="lbl"><span>Date signed <span class="req" aria-hidden="true">*</span></span><input class="inp" id="c-date" name="Circulator date" type="date" required value="{{ today }}"></label>
+</div>
+<div class="g2">
+<label class="lbl"><span>Circulator home address <span class="req" aria-hidden="true">*</span></span><input class="inp" id="c-addr" name="Circulator address" required maxlength="140"></label>
+<label class="lbl">Phone (optional)<input class="inp" id="c-phone" name="Circulator phone" type="tel" autocomplete="tel" maxlength="20"></label>
+</div>
+<div class="pad" id="pad-circ"><canvas id="cv-circ" role="img" aria-label="Circulator signature area. Draw your signature again." onPointerDown="{{ padDown }}" onPointerMove="{{ padMove }}" onPointerUp="{{ padUp }}" onPointerLeave="{{ padUp }}"></canvas><span class="x" aria-hidden="true">×</span><span class="line" aria-hidden="true"></span><span class="hint">Draw your circulator signature separately</span></div>
+<details id="affidavit-text" open style="border: 1px solid #DCE6FF; border-radius: 14px; padding: 14px 18px; background: #FFFFFF"><summary style="font-size: 16px">Circulator's affidavit (from Jamal's official petition sheet)</summary><p>I swear or affirm: (a) that I am at least 17 years of age and will be 18 years of age on or before the next general election; (b) that I am either a resident of the District of Columbia or a resident of another jurisdiction who registered as a petition circulator with the Board prior to the circulation of this petition sheet; (c) that I personally circulated this petition sheet; (d) that I personally witnessed the signing of each signature hereon; (e) I have not written, altered, corrected, clarified, or obscured information on the petition about the signer of the petition after the signer affixed their signature to the petition; and (f) that I have personally inquired from each signer whether the signer is a duly registered voter in the District of Columbia.</p><p style="font-weight: 800; color: #8A1C1C">WARNING! Read the above affidavit and make sure it is true before you sign below. If you are convicted of making a false statement, you can be fined up to $1,000 and/or jailed up to 180 days [D.C. Official Code Section 22-2405(b)].</p></details>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.5; font-weight: 600"><input type="checkbox" id="c-ok" required style="width: 22px; height: 22px; margin-top: 2px; accent-color: #2347C5">I have read the circulator's affidavit above, and every statement in it is true for me.</label>
+<p id="err-3" class="err" role="alert">Please complete the circulator fields, draw your circulator signature and check the box.</p>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px"><div style="display: flex; gap: 10px"><button type="button" class="btn btn-sec" onClick="{{ back2 }}">Back</button><button type="button" class="btn btn-sec" onClick="{{ clearCirc }}">Clear signature</button></div><button type="button" class="btn btn-pri" onClick="{{ go4 }}">Review my sheet</button></div>
+</fieldset>
+
+<fieldset id="ps-4" hidden style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px">
+<legend style="font: 800 24px Poppins, sans-serif; margin-bottom: 18px">Step 4: Review your petition sheet</legend>
+<p class="help" style="margin: 0; font-size: 16px">Check that everything is right. Your signature can't be changed after it's filed, so fix anything now.</p>
+<div class="sheet" style="background: #FFFFFF; border: 1px solid #999; border-radius: 6px; padding: 26px 28px; box-shadow: 0 10px 24px rgba(0,0,0,.08)">
+<p style="margin: 0; text-align: right; font-size: 11px">Sheet _____ of _____</p>
+<p style="margin: 0; text-align: center; font-weight: 700; font-size: 14px">DISTRICT OF COLUMBIA</p>
+<p style="margin: 0; text-align: center; font-weight: 700; font-size: 18px; letter-spacing: .5px">PETITION TO NOMINATE</p>
+<p style="margin: 8px 0 0; text-align: center; font-weight: 700; font-size: 15px; text-decoration: underline">Jamal Holtz</p>
+<p style="margin: 0; text-align: center; font-size: 11px">(Name of Candidate)</p>
+<div style="margin: 8px auto 0; max-width: 560px; border: 1.5px solid #222; padding: 6px 10px; text-align: center; font-size: 12px; font-weight: 700; line-height: 1.35">for the office of<br>AT-LARGE MEMBER OF THE COUNCIL OF THE DISTRICT OF COLUMBIA<br>in the APRIL 6, 2027 SPECIAL ELECTION</div>
+<p style="margin: 10px 0; text-align: center; font-size: 11.5px; font-weight: 700; font-style: italic">We, the undersigned, being duly registered voters in the District of Columbia, request that the District of Columbia Board of Elections place the name of the individual nominated by this petition on the April 6, 2027 Special Election ballot.</p>
+<table><caption class="sr-only">Petition signature rows</caption>
+<thead><tr><th scope="col" style="width: 24px"></th><th scope="col" style="text-align: center">PRINTED NAME AND ADDRESS OF PETITIONER</th><th scope="col" style="text-align: center; width: 34%">SIGNATURE OF PETITIONER</th><th scope="col" style="text-align: center; width: 96px">DATE SIGNED</th></tr></thead>
+<tbody>
+<tr style="color: #555"><td style="text-align: center">0</td><td><span style="font-size: 10px; font-weight: 700">PRINT NAME OF PETITIONER</span><br><strong>John Q. Public</strong><br><span style="font-size: 10px; font-weight: 700">ADDRESS</span><br><strong>1015 Half Street, SE</strong></td><td><span style="font-size: 10px; font-weight: 700">SIGN HERE</span><br><em style="font-size: 18px">John Q. Public</em></td><td style="text-align: center"><em>11/16/2026</em><br><span style="font-size: 9px; letter-spacing: 1px">SAMPLE</span></td></tr>
+<tr><td style="text-align: center; font-weight: 700">1</td><td><span style="font-size: 10px; font-weight: 700">PRINT NAME OF PETITIONER</span><br><strong id="rv-name"></strong><br><span style="font-size: 10px; font-weight: 700">ADDRESS</span><br><strong id="rv-addr"></strong></td><td><span style="font-size: 10px; font-weight: 700">SIGN HERE</span><img id="rv-sig" alt="Your voter signature" style="height: 40px; display: block"></td><td id="rv-date" style="text-align: center; font-weight: 700"></td></tr>
+<tr><td style="text-align: center">2</td><td><span style="font-size: 10px; font-weight: 700">PRINT NAME OF PETITIONER</span><br>&nbsp;<br><span style="font-size: 10px; font-weight: 700">ADDRESS</span><br>&nbsp;</td><td><span style="font-size: 10px; font-weight: 700">SIGN HERE</span></td><td></td></tr>
+<tr><td colspan="4" style="text-align: center; font-size: 11px; color: #555">Rows 3 to 10 stay blank on your sheet.</td></tr>
+</tbody></table>
+<p style="margin: 8px 0 0; text-align: center; font-size: 11px; font-weight: 700">NOTE: Any duly registered voter in the District of Columbia may sign this petition, regardless of party affiliation.</p>
+<div style="margin-top: 14px; border-top: 2px solid #222; padding-top: 10px; font-size: 11.5px; line-height: 1.5">
+<p style="margin: 0; text-align: center; font-weight: 700; text-decoration: underline">CIRCULATOR'S AFFIDAVIT (TO BE COMPLETED BY PERSON CIRCULATING THIS PETITION PAGE)</p>
+<p style="margin: 8px 0 0">I, <strong id="rc-name" style="text-decoration: underline"></strong>, residing at <strong id="rc-addr" style="text-decoration: underline"></strong>, swear or affirm: (a) that I am at least 17 years of age and will be 18 years of age on or before the next general election; (b) that I am either a resident of the District of Columbia or a resident of another jurisdiction who registered as a petition circulator with the Board prior to the circulation of this petition sheet; (c) that I personally circulated this petition sheet; (d) that I personally witnessed the signing of each signature hereon; (e) I have not written, altered, corrected, clarified, or obscured information on the petition about the signer of the petition after the signer affixed their signature to the petition; and (f) that I have personally inquired from each signer whether the signer is a duly registered voter in the District of Columbia.</p>
+<p style="margin: 6px 0 0; font-weight: 700">WARNING! READ THE ABOVE AFFIDAVIT AND MAKE SURE IT IS TRUE BEFORE YOU SIGN BELOW. IF YOU ARE CONVICTED OF MAKING A FALSE STATEMENT, YOU CAN BE FINED UP TO $1,000 AND/OR JAILED UP TO 180 DAYS [D.C. OFFICIAL CODE SECTION 22-2405(b)].</p>
+<div style="display: grid; grid-template-columns: 1.4fr .7fr 1fr; gap: 14px; margin-top: 10px; align-items: end">
+<div><img id="rc-sig" alt="Your circulator signature" style="height: 40px; display: block"><span style="display: block; border-top: 1px solid #222; padding-top: 2px; font-weight: 700">Signature of Circulator</span></div>
+<div><span id="rc-date" style="display: block; min-height: 18px"></span><span style="display: block; border-top: 1px solid #222; padding-top: 2px; font-weight: 700">Date</span></div>
+<div><span id="rc-phone" style="display: block; min-height: 18px"></span><span style="display: block; border-top: 1px solid #222; padding-top: 2px; font-weight: 700">Circulator's Telephone Number (Optional)</span></div>
+</div></div>
+</div>
+<p class="help" style="margin: 0">Your petition sheet is a public record. The Board of Elections posts filed petitions for a 10-day public challenge period, so your name, address and signature can be seen by others.</p>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px"><button type="button" class="btn btn-sec" onClick="{{ back3 }}">Back and edit</button><div style="display: flex; gap: 10px; flex-wrap: wrap"><button type="button" class="btn btn-sec" onClick="{{ printCopy }}">Download a copy</button><button type="button" id="btn-submit" class="btn btn-pri" onClick="{{ submitPet }}">Submit my signature</button></div></div>
+<p id="err-4" class="err" role="alert">Something went wrong preparing your sheet. Please check your connection and try again.</p>
+</fieldset>
+
+<div id="ps-done" hidden role="status" style="display: flex; flex-direction: column; gap: 18px; align-items: flex-start; background: linear-gradient(150deg,#0B1A45,#2347C5); color: #FFFFFF; border-radius: 22px; padding: 36px">
+<span id="done-tag" style="font-weight: 800; letter-spacing: 2px; font-size: 13px; color: #00FFE0">THANK YOU</span>
+<h3 style="margin: 0; font-size: 36px; font-weight: 900; text-transform: uppercase; line-height: 1.05">Thank you for signing!</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #DCE6FF; max-width: 760px">Your completed petition sheet has been filled in with your details and signatures. Keep a copy for your records, then help us get the rest:</p>
+<a id="dl-sheet" class="btn" href="#" download="My_signed_petition_sheet_Jamal_Holtz.pdf" style="background: #FFFFFF; color: #0B1A45">Download my signed sheet</a>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a class="btn" href="sms:?&amp;body=I%20just%20signed%20Jamal%20Holtz%27s%20petition%20to%20get%20on%20the%20DC%20ballot.%20It%20takes%205%20minutes%3A%20https%3A%2F%2Fjamalholtzfordc.com%2Fpetition" style="background: #00FFE0; color: #0B1A45">Text a friend</a><button type="button" class="btn" onClick="{{ copyLink }}" style="background: #FFFFFF; color: #0B1A45"><span id="copy-lbl">Copy the link</span></button><a class="btn" href="get-involved.html" style="background: transparent; color: #FFFFFF; border: 2px solid rgba(255,255,255,.5)">Become a circulator</a></div>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+
+
+<section id="faq" aria-labelledby="faq-h" style="padding: 50px 0 80px">
+<div class="wrap" style="max-width: 900px; display: flex; flex-direction: column; gap: 8px">
+<h2 id="faq-h" style="margin: 0 0 10px; font-weight: 900; font-size: 42px; line-height: 1.05; text-transform: uppercase">Questions</h2>
+<details><summary>Does signing mean I have to vote for Jamal?</summary><p>No. Signing a nominating petition only helps put a candidate's name on the ballot. How you vote is always up to you.</p></details>
+<details><summary>Who can sign?</summary><p>Any registered, active voter in the District of Columbia, from any ward and any party. Your signature has to match a voter registration at the address you write on the sheet.</p></details>
+<details><summary>Why do I sign twice?</summary><p>Every DC petition sheet needs a circulator's affidavit, and the circulator has to personally witness each signature. When you sign online by yourself, the Board's guidance is that you act as the circulator of your own sheet, so you sign once as the voter and once as the circulator.</p></details>
+<details><summary>Can I type my signature?</summary><p>No. The Board of Elections doesn't accept typed or font signatures. Draw it with your finger, a mouse or a stylus, the way you'd sign on paper.</p></details>
+<details><summary>Is my information public?</summary><p>Yes. Filed petitions are public records. The Board posts them for a 10-day challenge period, and the campaign uses your details only to file your signature and, if you choose, to keep you updated.</p></details>
+<details><summary>What's the deadline?</summary><p>Signed petitions must be filed with the Board of Elections by Wednesday, January 6, 2027, at 5 p.m. Please sign as early as you can so the campaign has time to file.</p></details>
+<details><summary>I moved recently. Can I still sign?</summary><p>Sign with the address where you're registered. If you've moved, update your voter registration with the Board first so your signature counts.</p></details>
+</div>
+</section>
+</main>
+
+<footer style="background: #0B1A45; color: #C9D4EE; padding: 40px 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 14px">
+<img src="assets/logoB-white-1600.png" alt="Jamal Holtz for DC Council At-Large" style="height: 46px; width: auto; align-self: flex-start">
+<p style="margin: 0; font-size: 15px">Questions? <a href="mailto:info@jamalholtzfordc.com" style="color: #00FFE0">info@jamalholtzfordc.com</a> · <a href="mailto:contact@jamalholtzfordc.com" style="color: #00FFE0">contact@jamalholtzfordc.com</a></p>
+<p style="margin: 0; font-size: 13px; line-height: 1.6">Paid for by Jamal Holtz For DC, Diane Groomes, Treasurer. 2000 2nd Street SW, Washington, DC 20024. A copy of our report is on file with the DC Office of Campaign Finance.</p>
+</div>
+</footer>
+</div>
+</template>
+<script>
+
+(function(){
+  class DCLogic {
+    constructor(props){ this.props = props || {}; this.state = {}; }
+    setState(p){
+      const prev = Object.assign({}, this.state);
+      Object.assign(this.state, typeof p === 'function' ? p(this.state) : p);
+      Page.update(prev, this.state);
+    }
+    forceUpdate(){ Page.update({}, this.state, true); }
+  }
+  window.DCLogic = DCLogic;
+})();
+
+
+const Page = (function(){
+  const regionKeys = { amt1:['amount'], amt2:['amount'], join:['joined'], join2:['joined2'], galtabs:['gal'], gallery:['gal','galMore'], galmore:['gal','galMore'], stmore:['stOpen'], mobmenu:['menu'], pri:['openPri'], faq:['faq'], pledge:['pledged'], fvol:['volSent'], fhost:['hostSent'], fsign:['signSent'], fupd:['updSent'], ballot:['marks'], count:['round'] };
+  const HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  const WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+  let comp, ctx, regions = {};
+  function lookup(path, scope){
+    if (path === 'true') return true; if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return Number(path);
+    let v = scope;
+    for (const k of path.split('.')) { if (v == null) return undefined; v = v[k]; }
+    return v;
+  }
+  function interp(str, scope){ return str.replace(HOLE, (_, p) => { const v = lookup(p, scope); return v == null ? '' : String(v); }); }
+  function renderChildren(src, scope, out){ for (const c of Array.from(src.childNodes)) renderNode(c, scope, out); }
+  function renderNode(n, scope, out){
+    if (n.nodeType === 3) { out.appendChild(document.createTextNode(interp(n.nodeValue, scope))); return; }
+    if (n.nodeType !== 1) return;
+    const tag = n.tagName.toLowerCase();
+    if (tag === 'sc-for') {
+      const list = lookup(n.getAttribute('list').match(WHOLE)[1], scope) || [];
+      const as = n.getAttribute('as');
+      list.forEach((item, i) => renderChildren(n, Object.assign(Object.create(scope), { [as]: item, $index: i }), out));
+      return;
+    }
+    if (tag === 'sc-if') { if (lookup(n.getAttribute('value').match(WHOLE)[1], scope)) renderChildren(n, scope, out); return; }
+    const SVGNS='http://www.w3.org/2000/svg';
+    const inSvg = tag === 'svg' || (out.namespaceURI === SVGNS && out.localName !== 'foreignObject');
+    const el = inSvg ? document.createElementNS(SVGNS, n.localName) : document.createElement(tag);
+    for (const a of Array.from(n.attributes)) {
+      const name = a.name, val = a.value;
+      if (name.startsWith('hint-')) continue;
+      const w = val.match(WHOLE);
+      if (w) {
+        const v = lookup(w[1], scope);
+        if (name.startsWith('on') && typeof v === 'function') { el.addEventListener(name.slice(2), v); continue; }
+        if (name === 'data-options') { (v || []).forEach(o => { const op = document.createElement('option'); op.textContent = o; el.appendChild(op); }); continue; }
+        if (v === true) { el.setAttribute(name, ''); if (name === 'muted') el.muted = true; continue; }
+        if (v === false || v == null) continue;
+        el.setAttribute(name, String(v));
+        if (name === 'value' && 'value' in el) el.value = String(v);
+        continue;
+      }
+      el.setAttribute(name, interp(val, scope));
+    }
+    if (n.hasAttribute('data-region')) regions[n.getAttribute('data-region')] = { tpl: n, live: el };
+    renderChildren((n.content instanceof DocumentFragment) ? n.content : n, scope, el);
+    out.appendChild(el);
+  }
+  function mount(){
+    comp = new Component({});
+    ctx = comp.renderVals();
+    const tpl = document.getElementById('page').content;
+    const app = document.getElementById('app');
+    renderChildren(tpl, ctx, app);
+    document.querySelectorAll('video[autoplay]').forEach(v => { v.muted = true; const p = v.play(); if (p) p.catch(()=>{}); });
+  }
+  function update(prev, next, all){
+    ctx = comp.renderVals();
+    for (const [name, r] of Object.entries(regions)) {
+      const keys = regionKeys[name] || [];
+      if (!all && !keys.some(k => prev[k] !== next[k])) continue;
+      const frag = document.createDocumentFragment();
+      renderNode(r.tpl, ctx, frag);
+      const fresh = frag.firstChild;
+      r.live.replaceWith(fresh);
+      regions[name].live = fresh;
+    }
+    if (prev.draft !== next.draft && next.draft === '') { const t = document.getElementById('stoop-text'); if (t) t.value = ''; }
+  }
+  return { mount, update };
+})();
+
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.GOAL = 3000;
+    this.LEFT = 1600;
+    this.step = 1;
+    this.inked = { 'cv-voter': false, 'cv-circ': false };
+    this.COLLECTOR = 'https://script.google.com/macros/s/AKfycbzbZ1FqZGXqWRiqdyugP6PA6TOlnmIIPwC2esBDldqEuypO_6VoJTuAW5GU9YiTju03Wg/exec';
+    this.SHEET_PDF = 'assets/official-petition.pdf';
+    if (typeof window !== 'undefined') setTimeout(() => this.loadCount(), 0);
+  }
+  live() { try { return /(^|\.)jamalholtzfordc\.com$/.test(location.hostname) || /[?&]formtest=1/.test(location.search); } catch (e) { return false; } }
+  setCount(d) {
+    if (!d || typeof d.left !== 'number') return;
+    this.GOAL = d.goal || this.GOAL; this.LEFT = d.left;
+    const have = this.GOAL - this.LEFT; const pct = Math.round((have / this.GOAL) * 1000) / 10;
+    const put = (id, v) => { const el = this.$(id); if (el) el.textContent = v; };
+    put('trk-left', this.fmt(this.LEFT)); put('trk-have', this.fmt(have)); put('trk-pct', pct + '%');
+    const bar = this.$('trk-bar'); if (bar) bar.style.width = pct + '%';
+  }
+  loadCount() {
+    if (!this.live()) return Promise.resolve();
+    // credentials: 'omit' avoids a Google glitch when a visitor is signed into several Google accounts
+    return fetch(this.COLLECTOR + '?count=1&t=' + Date.now(), { credentials: 'omit' })
+      .then((r) => r.json()).then((d) => this.setCount(d)).catch(() => {});
+  }
+  trimSig(id) {
+    const cv = this.$(id); const c = cv.getContext('2d');
+    const { width: w, height: h } = cv; const px = c.getImageData(0, 0, w, h).data;
+    let x0 = w, y0 = h, x1 = -1, y1 = -1;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (px[(y * w + x) * 4 + 3] > 10) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) return null;
+    const pad = 6; x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
+    const out = document.createElement('canvas'); out.width = x1 - x0 + 1; out.height = y1 - y0 + 1;
+    out.getContext('2d').drawImage(cv, x0, y0, out.width, out.height, 0, 0, out.width, out.height);
+    return out.toDataURL('image/png');
+  }
+  async buildPdf() {
+    const L = window.PDFLib; if (!L) throw new Error('PDF library not loaded');
+    const v = (id) => ((this.$(id) || {}).value || '').trim();
+    const d = (s) => { if (!s) return ''; const [y, m, dd] = s.split('-'); return m + '/' + dd + '/' + y; };
+    const bytes = await (await fetch(this.SHEET_PDF)).arrayBuffer();
+    const doc = await L.PDFDocument.load(bytes);
+    const pg = doc.getPages()[0]; const H = pg.getHeight();
+    const font = await doc.embedFont(L.StandardFonts.HelveticaBold);
+    const ink = L.rgb(0.04, 0.10, 0.27);
+    const text = (t, x, top, maxW, size) => { let s = size; while (s > 5.5 && font.widthOfTextAtSize(t, s) > maxW) s -= 0.25; pg.drawText(t, { x, y: H - top, size: s, font, color: ink }); };
+    const sig = async (id, x, bottomTop, boxW, boxH) => {
+      const url = this.trimSig(id); if (!url) return;
+      const img = await doc.embedPng(url);
+      const k = Math.min(boxW / img.width, boxH / img.height); const w = img.width * k, h = img.height * k;
+      pg.drawImage(img, { x, y: H - bottomTop, width: w, height: h });
+    };
+    // Row 1 of the official sheet
+    text(v('v-name'), 112, 260, 210, 9);
+    text([v('v-addr'), v('v-zip')].filter(Boolean).join(', '), 112, 283, 210, 9);
+    await sig('cv-voter', 362, 287, 165, 33);
+    text(d(v('v-date')), 541, 268, 56, 8.5);
+    // Circulator's affidavit
+    text(v('c-name'), 46, 882.5, 143, 8.5);
+    text(v('c-addr'), 236, 882.5, 318, 8.5);
+    await sig('cv-circ', 60, 976, 220, 19);
+    text(d(v('c-date')), 300, 973, 70, 8.5);
+    if (v('c-phone')) text(v('c-phone'), 380, 973, 170, 8.5);
+    doc.setTitle('Nominating petition: Jamal Holtz, signed by ' + v('v-name'));
+    return await doc.save();
+  }
+  b64(bytes) { let s = ''; const CH = 0x8000; for (let i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH)); return btoa(s); }
+  $(id) { return document.getElementById(id); }
+  fmt(n) { return Number(n).toLocaleString('en-US'); }
+  showStep(n) {
+    this.step = n;
+    ['ps-1', 'ps-2', 'ps-3', 'ps-4', 'ps-done'].forEach((id, i) => { const el = this.$(id); if (el) el.hidden = (id === 'ps-done') ? n !== 5 : (i + 1) !== n; });
+    [1, 2, 3, 4].forEach((i) => { const li = this.$('stp-' + i); if (!li) return; li.classList.toggle('on', i <= Math.min(n, 4)); if (i === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+    const names = ['', 'your information', 'your signature', 'circulator affidavit', 'review and send', 'done'];
+    const a = this.$('step-announce'); if (a) a.textContent = n <= 4 ? ('Step ' + n + ' of 4: ' + names[n]) : 'Signature submitted';
+    const form = this.$('pet-form'); if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const first = n <= 4 ? this.$('ps-' + n) : this.$('ps-done');
+    if (first) { const f = first.querySelector('input, button, a'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 50); }
+    if (n === 2 || n === 3) setTimeout(() => this.sizePad(n === 2 ? 'cv-voter' : 'cv-circ'), 30);
+  }
+  validFields(ids) {
+    let ok = true;
+    ids.forEach((id) => { const el = this.$(id); if (!el) return; const good = el.type === 'checkbox' ? el.checked : el.checkValidity(); el.setAttribute('aria-invalid', good ? 'false' : 'true'); if (!good) ok = false; });
+    return ok;
+  }
+  sizePad(id) {
+    const cv = this.$(id); if (!cv || cv._sized) return;
+    const r = cv.getBoundingClientRect(); const dpr = window.devicePixelRatio || 1;
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    const c = cv.getContext('2d'); c.scale(dpr, dpr); c.lineWidth = 2.6; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = '#0B1A45';
+    cv._sized = true;
+  }
+  pos(e) { const r = e.currentTarget.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  clearPad(id) { const cv = this.$(id); if (!cv) return; const c = cv.getContext('2d'); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.restore(); this.inked[id] = false; }
+  sheetFill() {
+    const v = (id) => (this.$(id) || {}).value || '';
+    const d = (s) => { if (!s) return ''; const [y, m, dd] = s.split('-'); return m + '/' + dd + '/' + y; };
+    this.$('rv-name').textContent = v('v-name');
+    this.$('rv-addr').textContent = v('v-addr') + (v('v-zip') ? ', ' + v('v-zip') : '');
+    this.$('rv-date').textContent = d(v('v-date'));
+    this.$('rc-name').textContent = v('c-name');
+    this.$('rc-addr').textContent = v('c-addr');
+    this.$('rc-date').textContent = d(v('c-date'));
+    this.$('rc-phone').textContent = v('c-phone');
+    this.$('rv-sig').src = this.$('cv-voter').toDataURL('image/png');
+    this.$('rc-sig').src = this.$('cv-circ').toDataURL('image/png');
+  }
+  renderVals() {
+    const have = this.GOAL - this.LEFT;
+    const pct = Math.round((have / this.GOAL) * 1000) / 10;
+    const due = new Date('2027-01-06T17:00:00-05:00').getTime();
+    const days = Math.max(0, Math.ceil((due - Date.now()) / 86400000));
+    const t = new Date(); const today = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
+    return {
+      leftFmt: this.fmt(this.LEFT), haveFmt: this.fmt(have), goalFmt: this.fmt(this.GOAL), pct,
+      daysLeft: days, perDay: days ? this.fmt(Math.ceil(this.LEFT / days)) : this.fmt(this.LEFT), today,
+      noSubmit: (e) => { e.preventDefault(); },
+      go2: () => { const ok = this.validFields(['v-name', 'v-date', 'v-addr', 'v-zip', 'v-email', 'v-reg']); this.$('err-1').classList.toggle('on', !ok); if (ok) this.showStep(2); },
+      go3: () => { const ok = this.inked['cv-voter']; this.$('err-2').classList.toggle('on', !ok); if (ok) this.showStep(3); },
+      go4: () => { const ok = this.validFields(['c-name', 'c-date', 'c-addr', 'c-ok']) && this.inked['cv-circ']; this.$('err-3').classList.toggle('on', !ok); if (ok) { this.sheetFill(); this.showStep(4); } },
+      back1: () => this.showStep(1), back2: () => this.showStep(2), back3: () => this.showStep(3),
+      clearVoter: () => this.clearPad('cv-voter'), clearCirc: () => this.clearPad('cv-circ'),
+      copyDetails: () => { this.$('c-name').value = this.$('v-name').value; this.$('c-addr').value = [this.$('v-addr').value, this.$('v-zip').value].filter(Boolean).join(', '); this.$('c-date').value = this.$('v-date').value; },
+      padDown: (e) => { const cv = e.currentTarget; this.sizePad(cv.id); cv.setPointerCapture && cv.setPointerCapture(e.pointerId); cv._down = true; const [x, y] = this.pos(e); const c = cv.getContext('2d'); c.beginPath(); c.moveTo(x, y); c.lineTo(x + .01, y + .01); c.stroke(); e.preventDefault(); },
+      padMove: (e) => { const cv = e.currentTarget; if (!cv._down) return; const [x, y] = this.pos(e); const c = cv.getContext('2d'); c.lineTo(x, y); c.stroke(); this.inked[cv.id] = true; e.preventDefault(); },
+      padUp: (e) => { const cv = e.currentTarget; cv._down = false; },
+      printCopy: () => { window.print(); },
+      submitPet: async () => {
+        const btn = this.$('btn-submit'); const err = this.$('err-4');
+        if (this.busy) return; this.busy = true; err.classList.remove('on');
+        btn.textContent = 'Preparing your sheet…'; btn.setAttribute('aria-busy', 'true');
+        try {
+          const bytes = await this.buildPdf();
+          const blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+          const dl = this.$('dl-sheet'); if (dl) dl.href = blobUrl;
+          const v = (id) => ((this.$(id) || {}).value || '').trim();
+          if (this.live()) {
+            const body = new URLSearchParams({ _form: 'Petition', _page: location.pathname, 'Printed name': v('v-name'), 'Registered address': v('v-addr'), 'ZIP code': v('v-zip'), 'Date signed': v('v-date'), 'Email': v('v-email'), 'Circulator name': v('c-name'), 'Circulator address': v('c-addr'), 'Circulator phone': v('c-phone'), pdf: this.b64(bytes) });
+            const res = await fetch(this.COLLECTOR, { method: 'POST', body, credentials: 'omit' });
+            const reply = await res.json().catch(() => ({}));
+            if (!reply.ok) {
+              const why = { zip: 'Please use a DC ZIP code (it starts with 200).', email: 'Please check your email address.', missing: 'A required field is missing. Please go back and check each step.', busy: 'Lots of people are signing right now. Please wait a minute and try again.' };
+              err.textContent = why[reply.reason] || 'Your signature did not go through. Please try again in a moment.';
+              err.classList.add('on'); return;
+            }
+            const tag = this.$('done-tag'); if (tag) tag.textContent = 'SIGNATURE RECEIVED · NO. ' + reply.no;
+            await this.loadCount();
+          } else {
+            this.setCount({ goal: this.GOAL, left: Math.max(0, this.LEFT - 1) });
+          }
+          this.showStep(5);
+        } catch (e) {
+          err.classList.add('on');
+        } finally {
+          this.busy = false; btn.textContent = 'Submit my signature'; btn.removeAttribute('aria-busy');
+        }
+      },
+      copyLink: () => { const url = 'https://jamalholtzfordc.com/petition'; try { navigator.clipboard.writeText(url); } catch (err) {} const l = this.$('copy-lbl'); if (l) l.textContent = 'Link copied'; }
+    };
+  }
+}
+
+Page.mount();
+</script>
+</body>
+</html>

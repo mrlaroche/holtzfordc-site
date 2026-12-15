@@ -38,6 +38,11 @@
    "permanent": false
   },
   {
+   "source": "/sign",
+   "destination": "/petition",
+   "permanent": false
+  },
+  {
    "source": "/donate",
    "destination": "https://secure.actblue.com/donate/jamalholtz?refcode=jamalholtzfordc_donate",
    "permanent": false

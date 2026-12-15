@@ -172,7 +172,7 @@ const Page = (function(){
       el.setAttribute(name, interp(val, scope));
     }
     if (n.hasAttribute('data-region')) regions[n.getAttribute('data-region')] = { tpl: n, live: el };
-    renderChildren(n.content || n, scope, el);
+    renderChildren((n.content instanceof DocumentFragment) ? n.content : n, scope, el);
     out.appendChild(el);
   }
   function mount(){
