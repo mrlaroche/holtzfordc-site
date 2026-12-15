@@ -176,7 +176,7 @@ body{margin:0}
 <fieldset id="ps-2" hidden style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px">
 <legend style="font: 800 24px Poppins, sans-serif; margin-bottom: 18px">Step 2: Draw your voter signature</legend>
 <p class="help" style="margin: 0; font-size: 16px">Sign the way you normally sign. This goes on row 1 of your petition sheet.</p>
-<div class="pad" id="pad-voter"><canvas id="cv-voter" role="img" aria-label="Voter signature area. Draw your signature with a finger, mouse or stylus." onPointerDown="{{ padDown }}" onPointerMove="{{ padMove }}" onPointerUp="{{ padUp }}" onPointerLeave="{{ padUp }}"></canvas><span class="x" aria-hidden="true">×</span><span class="line" aria-hidden="true"></span><span class="hint">Sign above the line</span></div>
+<div class="pad" id="pad-voter"><canvas id="cv-voter" role="img" aria-label="Voter signature area. Draw your signature with a finger, mouse or stylus." onPointerDown="{{ padDown }}" onPointerMove="{{ padMove }}" onPointerUp="{{ padUp }}" onPointerLeave="{{ padUp }}" onPointerCancel="{{ padUp }}"></canvas><span class="x" aria-hidden="true">×</span><span class="line" aria-hidden="true"></span><span class="hint">Sign above the line</span></div>
 <p id="err-2" class="err" role="alert">Please draw your signature in the box.</p>
 <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px"><div style="display: flex; gap: 10px"><button type="button" class="btn btn-sec" onClick="{{ back1 }}">Back</button><button type="button" class="btn btn-sec" onClick="{{ clearVoter }}">Clear signature</button></div><button type="button" class="btn btn-pri" onClick="{{ go3 }}">Continue to affidavit</button></div>
 </fieldset>
@@ -193,7 +193,7 @@ body{margin:0}
 <label class="lbl"><span>Circulator home address <span class="req" aria-hidden="true">*</span></span><input class="inp" id="c-addr" name="Circulator address" required maxlength="140"></label>
 <label class="lbl">Phone (optional)<input class="inp" id="c-phone" name="Circulator phone" type="tel" autocomplete="tel" maxlength="20"></label>
 </div>
-<div class="pad" id="pad-circ"><canvas id="cv-circ" role="img" aria-label="Circulator signature area. Draw your signature again." onPointerDown="{{ padDown }}" onPointerMove="{{ padMove }}" onPointerUp="{{ padUp }}" onPointerLeave="{{ padUp }}"></canvas><span class="x" aria-hidden="true">×</span><span class="line" aria-hidden="true"></span><span class="hint">Draw your circulator signature separately</span></div>
+<div class="pad" id="pad-circ"><canvas id="cv-circ" role="img" aria-label="Circulator signature area. Draw your signature again." onPointerDown="{{ padDown }}" onPointerMove="{{ padMove }}" onPointerUp="{{ padUp }}" onPointerLeave="{{ padUp }}" onPointerCancel="{{ padUp }}"></canvas><span class="x" aria-hidden="true">×</span><span class="line" aria-hidden="true"></span><span class="hint">Draw your circulator signature separately</span></div>
 <details id="affidavit-text" open style="border: 1px solid #DCE6FF; border-radius: 14px; padding: 14px 18px; background: #FFFFFF"><summary style="font-size: 16px">Circulator's affidavit (from Jamal's official petition sheet)</summary><p>I swear or affirm: (a) that I am at least 17 years of age and will be 18 years of age on or before the next general election; (b) that I am either a resident of the District of Columbia or a resident of another jurisdiction who registered as a petition circulator with the Board prior to the circulation of this petition sheet; (c) that I personally circulated this petition sheet; (d) that I personally witnessed the signing of each signature hereon; (e) I have not written, altered, corrected, clarified, or obscured information on the petition about the signer of the petition after the signer affixed their signature to the petition; and (f) that I have personally inquired from each signer whether the signer is a duly registered voter in the District of Columbia.</p><p style="font-weight: 800; color: #8A1C1C">WARNING! Read the above affidavit and make sure it is true before you sign below. If you are convicted of making a false statement, you can be fined up to $1,000 and/or jailed up to 180 days [D.C. Official Code Section 22-2405(b)].</p></details>
 <label style="display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.5; font-weight: 600"><input type="checkbox" id="c-ok" required style="width: 22px; height: 22px; margin-top: 2px; accent-color: #2347C5">I have read the circulator's affidavit above, and every statement in it is true for me.</label>
 <p id="err-3" class="err" role="alert">Please complete the circulator fields, draw your circulator signature and check the box.</p>
@@ -370,7 +370,7 @@ class Component extends DCLogic {
     this.inked = { 'cv-voter': false, 'cv-circ': false };
     this.COLLECTOR = 'https://script.google.com/macros/s/AKfycbzbZ1FqZGXqWRiqdyugP6PA6TOlnmIIPwC2esBDldqEuypO_6VoJTuAW5GU9YiTju03Wg/exec';
     this.SHEET_PDF = 'assets/official-petition.pdf';
-    if (typeof window !== 'undefined') setTimeout(() => this.loadCount(), 0);
+    if (typeof window !== 'undefined') setTimeout(() => { this.loadCount(); this.watchPads(); }, 0);
   }
   live() { try { return /(^|\.)jamalholtzfordc\.com$/.test(location.hostname) || /[?&]formtest=1/.test(location.search); } catch (e) { return false; } }
   setCount(d) {
@@ -448,13 +448,36 @@ class Component extends DCLogic {
     return ok;
   }
   sizePad(id) {
-    const cv = this.$(id); if (!cv || cv._sized) return;
-    const r = cv.getBoundingClientRect(); const dpr = window.devicePixelRatio || 1;
-    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
-    const c = cv.getContext('2d'); c.scale(dpr, dpr); c.lineWidth = 2.6; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = '#0B1A45';
-    cv._sized = true;
+    // Fit the drawing surface to the box's current size (it changes when a phone rotates),
+    // keeping any signature already drawn, scaled down only if the box got smaller.
+    const cv = this.$(id); if (!cv) return;
+    const r = cv.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return;
+    const w = Math.round(r.width), h = Math.round(r.height);
+    if (cv._w === w && cv._h === h) return;
+    const dpr = window.devicePixelRatio || 1;
+    let old = null;
+    if (cv._w && this.inked[id]) { old = document.createElement('canvas'); old.width = cv.width; old.height = cv.height; old.getContext('2d').drawImage(cv, 0, 0); }
+    const ow = cv._w, oh = cv._h;
+    cv.width = Math.max(1, Math.round(w * dpr)); cv.height = Math.max(1, Math.round(h * dpr));
+    const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.lineWidth = 2.6; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = '#0B1A45';
+    if (old) { const k = Math.min(1, w / ow, h / oh); c.drawImage(old, 0, 0, ow * k, oh * k); }
+    cv._w = w; cv._h = h; cv._down = false;
   }
-  pos(e) { const r = e.currentTarget.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+  watchPads() {
+    if (this._padsWatched || typeof window === 'undefined') return; this._padsWatched = true;
+    const fit = () => { this.sizePad('cv-voter'); this.sizePad('cv-circ'); };
+    const later = () => { fit(); setTimeout(fit, 250); setTimeout(fit, 700); };
+    window.addEventListener('resize', later); window.addEventListener('orientationchange', later);
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', later);
+    if (window.ResizeObserver) { const ro = new ResizeObserver(fit); ['cv-voter', 'cv-circ'].forEach((id) => { const cv = this.$(id); if (cv) ro.observe(cv); }); }
+  }
+  pos(e) {
+    // Map the finger to the drawing surface even if the box changed size since it was fitted.
+    const cv = e.currentTarget; const r = cv.getBoundingClientRect();
+    const kx = cv._w ? cv._w / r.width : 1, ky = cv._h ? cv._h / r.height : 1;
+    return [(e.clientX - r.left) * kx, (e.clientY - r.top) * ky];
+  }
   clearPad(id) { const cv = this.$(id); if (!cv) return; const c = cv.getContext('2d'); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); c.restore(); this.inked[id] = false; }
   sheetFill() {
     const v = (id) => (this.$(id) || {}).value || '';
